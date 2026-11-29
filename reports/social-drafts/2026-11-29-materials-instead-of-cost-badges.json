@@ -1,29 +1,29 @@
 {
   "slug": "materials-instead-of-cost-badges",
   "devtalkTitle": "Materials Instead of Cost Badges",
-  "generatedAt": "2026-11-29T17:25:58.914Z",
+  "generatedAt": "2026-11-29T21:58:35.756Z",
   "platforms": {
     "reddit": {
       "title": "Introducing Materials Instead of Cost Badges in Provincia",
-      "body": "We're excited to share a significant update in Provincia! Build tiles now display a comprehensive materials list instead of a single cost chip. This change allows players to see stored vs required materials at a glance, with shortages clearly highlighted. No more guessing what materials you need for your buildings! You can check out the full details here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=reddit&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+      "body": "We're excited to announce a significant update to how you manage resources in Provincia! No longer will build tiles hide multi-resource costs behind a single chip and a +N hover. Each paid build entry now features a dedicated **Materials** control, allowing you to see stored versus required resources at a glance. Shortages are clearly highlighted, making it easier to manage your colony's needs. Check out the full details here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=reddit&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
     },
     "x": {
       "posts": [
-        "Check out our latest update in Provincia! We've replaced the confusing cost badges with a detailed materials sheet for each build tile. Now you can easily see what you have and what you need. Learn more here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=x&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
-        "Big news for Provincia players! Build tiles now show a materials list, making it easier to manage your resources. No more hidden costs! Find out more about this update here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=x&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+        "We've revamped the resource management system in Provincia! Each tile now displays a detailed materials sheet instead of a single cost chip. Stay informed about your resources and manage your colony more effectively! Learn more: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=x&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
+        "Big changes are coming to resource management in Provincia! Say goodbye to confusing cost badges and hello to a clear materials overview for every build entry. Check out the details and see how it can improve your gameplay: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=x&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
       ]
     },
     "discord": {
-      "content": "We've made a great improvement to how you manage building resources in Provincia! Each paid tile now features a materials control that displays stored and required materials, highlighting any shortages. This update will streamline your building process significantly. For more details, check out the full post here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
+      "content": "Exciting news for Provincia players! We've updated the resource management system to show a detailed materials sheet for every build entry. This will help you track stored and required resources more efficiently. For full details, check here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
       "embed": {
-        "title": "Materials Instead of Cost Badges",
-        "description": "Discover how the new materials sheet enhances your building experience in Provincia. No more hidden costs—just clear, accessible information on what you need to build!",
+        "title": "New Materials Management in Provincia",
+        "description": "No more hidden costs! Each build tile now shows a materials sheet with stored vs required resources, making it easier to manage your colony's needs.",
         "url": "https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
       }
     },
     "steam": {
-      "title": "New Update: Materials Instead of Cost Badges",
-      "body": "We're thrilled to announce an update that changes how you view building costs in Provincia! Instead of a single cost chip, each paid tile now shows a detailed materials list that indicates stored vs required resources, making it easier to plan your builds. Shortages are highlighted for your convenience. For more information, visit our devtalk: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=steam&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+      "title": "Update: Materials Instead of Cost Badges",
+      "body": "We're thrilled to announce an update that improves how you manage resources in Provincia! Build tiles now display a materials sheet instead of a single cost chip. This allows you to see all required resources along with your current stock, making it much easier to plan your builds. Learn more about this update and how it enhances gameplay: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=steam&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
     }
   },
   "links": {
