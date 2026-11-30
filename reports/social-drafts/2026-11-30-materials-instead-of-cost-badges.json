@@ -1,0 +1,33 @@
+{
+  "slug": "materials-instead-of-cost-badges",
+  "devtalkTitle": "Materials Instead of Cost Badges",
+  "generatedAt": "2026-11-30T21:57:41.234Z",
+  "platforms": {
+    "reddit": {
+      "title": "Introducing Materials Instead of Cost Badges",
+      "body": "We're excited to share a significant improvement in our building system! No longer will you see a single cost chip hiding a multi-resource requirement. Now, every paid build entry displays a detailed **Materials** sheet, showing you exactly what you need for construction. You can check stored vs required materials, with shortages clearly highlighted. This change allows for better planning and resource management in your colony. Learn more about this update here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=reddit&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+    },
+    "x": {
+      "posts": [
+        "We’ve revamped how you manage resources for building! Each paid tile now features a **Materials** sheet that clearly lists what you need, allowing you to plan better for your colony's growth. Check out the details here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=x&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
+        "Say goodbye to unclear cost displays! Our new **Materials** control gives you a comprehensive view of what’s required for your buildings, highlighting any shortages. Dive into the details of this update: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=x&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+      ]
+    },
+    "discord": {
+      "content": "Exciting news for our community! We’ve introduced a new **Materials** feature for building tiles, providing a clear overview of all resources needed for construction. This update enhances your ability to manage resources effectively. Check out the full details here: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
+      "embed": {
+        "title": "New Materials Feature for Building",
+        "description": "Get a detailed view of your construction needs with the new Materials sheet. No more guessing what resources you have or need!",
+        "url": "https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+      }
+    },
+    "steam": {
+      "title": "New Update: Materials Instead of Cost Badges",
+      "body": "We’ve made a significant update to how you manage building resources in Provincia! Each paid tile now features a **Materials** sheet that clearly shows what you need to construct buildings. This improvement ensures that you can plan your colony's growth more effectively by highlighting shortages and allowing you to manage resources better. For more information, visit our devtalk: https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=steam&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+    }
+  },
+  "links": {
+    "site": "https://provincia.ch/?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges",
+    "devtalk": "https://provincia.ch/devtalk/materials-instead-of-cost-badges?utm_source=discord&utm_medium=social&utm_campaign=materials-instead-of-cost-badges"
+  }
+}
