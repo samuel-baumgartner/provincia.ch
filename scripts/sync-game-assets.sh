@@ -357,6 +357,10 @@ copy_file "$GAME/assets/debug/ui/winter_approaching_shortfall.png" \
 copy_file "$GAME/assets/debug/ui/winter_collapsed_mid_900.png" \
   "$DT/winter-reserve-on-the-desk/badge.png"
 
+# Raids hit the strongest province — raid warning banner (never AI)
+copy_file "$GAME/assets/debug/ui/province_raid_banner.png" \
+  "$DT/raids-hit-the-strongest-province/cover.png"
+
 # Raids on your strongest province — frontier / apron captures (never AI)
 copy_file "$GAME/assets/debug/frontier/conquered_mid.png" \
   "$DT/raids-on-your-strongest-province/cover.png"
