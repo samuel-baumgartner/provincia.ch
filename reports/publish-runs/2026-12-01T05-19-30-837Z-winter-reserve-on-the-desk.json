@@ -1,0 +1,23 @@
+{
+  "slug": "winter-reserve-on-the-desk",
+  "dryRun": false,
+  "results": {
+    "discord": {
+      "ok": true,
+      "url": "https://provincia.ch/devtalk/winter-reserve-on-the-desk?utm_source=discord&utm_medium=social&utm_campaign=winter-reserve-on-the-desk"
+    },
+    "steamReminder": {
+      "ok": true
+    },
+    "x": {
+      "ok": true,
+      "ids": [
+        "2127633668097335654"
+      ]
+    },
+    "redditSelf": {
+      "skipped": true,
+      "reason": "REDDIT_AUTO_POST=0"
+    }
+  }
+}

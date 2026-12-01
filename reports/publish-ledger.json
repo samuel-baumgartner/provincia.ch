@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-09T19:29:22.116Z",
+  "updatedAt": "2026-12-01T05:19:30.825Z",
   "reddit": {
     "halted": true,
     "haltReason": "Possible shadowban or removal after commenting on t3_1vf4bzu",
@@ -180,6 +180,23 @@
           "ok": true
         },
         "at": "2026-11-09T19:29:22.116Z"
+      },
+      "winter-reserve-on-the-desk": {
+        "discord": "https://provincia.ch/devtalk/winter-reserve-on-the-desk?utm_source=discord&utm_medium=social&utm_campaign=winter-reserve-on-the-desk",
+        "x": {
+          "ok": true,
+          "ids": [
+            "2127633668097335654"
+          ]
+        },
+        "reddit": {
+          "skipped": true,
+          "reason": "REDDIT_AUTO_POST=0"
+        },
+        "steamReminder": {
+          "ok": true
+        },
+        "at": "2026-12-01T05:19:30.825Z"
       }
     }
   }
