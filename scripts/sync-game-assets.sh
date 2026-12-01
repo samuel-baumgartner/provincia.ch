@@ -357,4 +357,12 @@ copy_file "$GAME/assets/debug/ui/winter_approaching_shortfall.png" \
 copy_file "$GAME/assets/debug/ui/winter_collapsed_mid_900.png" \
   "$DT/winter-reserve-on-the-desk/badge.png"
 
+# Raids on your strongest province — frontier / apron captures (never AI)
+copy_file "$GAME/assets/debug/frontier/conquered_mid.png" \
+  "$DT/raids-on-your-strongest-province/cover.png"
+copy_file "$GAME/assets/debug/frontier/locked_mid.png" \
+  "$DT/raids-on-your-strongest-province/locked.png"
+copy_file "$GAME/assets/promo/07_battle_overview_mid.png" \
+  "$DT/raids-on-your-strongest-province/battle.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
