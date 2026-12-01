@@ -349,4 +349,12 @@ copy_file "$GAME/assets/debug/ui/materials_close_720.png" \
 copy_file "$GAME/assets/debug/ui/materials_far_1080.png" \
   "$DT/materials-instead-of-cost-badges/far.png"
 
+# Winter reserve on the colony desk — winter notice iterate (never AI)
+copy_file "$GAME/assets/debug/ui/winter_mid_900.png" \
+  "$DT/winter-reserve-on-the-desk/cover.png"
+copy_file "$GAME/assets/debug/ui/winter_approaching_shortfall.png" \
+  "$DT/winter-reserve-on-the-desk/shortfall.png"
+copy_file "$GAME/assets/debug/ui/winter_collapsed_mid_900.png" \
+  "$DT/winter-reserve-on-the-desk/badge.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
