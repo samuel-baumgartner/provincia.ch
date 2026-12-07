@@ -365,4 +365,12 @@ copy_file "$GAME/assets/debug/frontier/locked_mid.png" \
 copy_file "$GAME/assets/promo/07_battle_overview_mid.png" \
   "$DT/raids-on-your-strongest-province/battle.png"
 
+# Raids that finish the fight — melee / clash promo stills (never AI)
+copy_file "$GAME/assets/promo/07_battle_melee_mid.png" \
+  "$DT/raids-that-finish-the-fight/cover.png"
+copy_file "$GAME/assets/promo/07_battle_clash_mid.png" \
+  "$DT/raids-that-finish-the-fight/clash.png"
+copy_file "$GAME/assets/promo/07_battle_overview_mid.png" \
+  "$DT/raids-that-finish-the-fight/overview.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
