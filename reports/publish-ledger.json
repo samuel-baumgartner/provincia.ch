@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T05:19:30.825Z",
+  "updatedAt": "2026-12-07T22:29:03.074Z",
   "reddit": {
     "halted": true,
     "haltReason": "Possible shadowban or removal after commenting on t3_1vf4bzu",
@@ -197,6 +197,21 @@
           "ok": true
         },
         "at": "2026-12-01T05:19:30.825Z"
+      },
+      "raids-that-finish-the-fight": {
+        "discord": "https://provincia.ch/devtalk/raids-that-finish-the-fight?utm_source=discord&utm_medium=social&utm_campaign=raids-that-finish-the-fight",
+        "x": {
+          "skipped": true,
+          "reason": "X_AUTO_POST=0"
+        },
+        "reddit": {
+          "skipped": true,
+          "reason": "REDDIT_AUTO_POST=0"
+        },
+        "steamReminder": {
+          "ok": true
+        },
+        "at": "2026-12-07T22:29:03.074Z"
       }
     }
   }
