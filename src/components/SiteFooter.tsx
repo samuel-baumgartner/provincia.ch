@@ -40,6 +40,11 @@ export default function SiteFooter() {
                   DevTalk
                 </Link>
               </li>
+              <li>
+                <Link href="/privacy" className="transition hover:text-cypress-bright">
+                  Privacy
+                </Link>
+              </li>
             </ul>
           </div>
           <div className="space-y-2">
