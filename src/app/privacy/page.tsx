@@ -19,8 +19,10 @@ export default function PrivacyPage() {
           Game performance reports
         </h2>
         <p className="mt-4 leading-relaxed text-stone-muted">
-          The game sends an anonymous performance report at the end of a play session so slow
-          frames can be found and fixed. A report contains frame times, basic hardware details
+          The game records one anonymous performance report per play session and sends it in the
+          background the next time you start the game, so slow frames can be found and fixed.
+          Unsent reports wait on your computer (at most five) and are deleted once sent. A report
+          contains frame times, basic hardware details
           (operating system, CPU, GPU, memory, display settings) and the size of your colony when a
           slow frame happened. It contains no personal data: no name, account, file paths or save
           contents, only a random install ID created on your computer. Your IP address is not
