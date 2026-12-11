@@ -373,4 +373,15 @@ copy_file "$GAME/assets/promo/07_battle_clash_mid.png" \
 copy_file "$GAME/assets/promo/07_battle_overview_mid.png" \
   "$DT/raids-that-finish-the-fight/overview.png"
 
+# When the raid gives the colony back — apron / streets / clash (never AI)
+copy_file "$GAME/assets/promo/07_battle_overview_mid.png" \
+  "$DT/when-the-raid-gives-the-colony-back/cover.png"
+copy_scene "$DT/when-the-raid-gives-the-colony-back/colony.png" \
+  "$ITCH/01_settlement_overview.png" \
+  "$GAME_DIR/colony-overview.png" \
+  "$GAME/assets/debug/colony_overview.png" \
+  "$DT/cutting-colonist-lag/cover.png"
+copy_file "$GAME/assets/promo/07_battle_clash_mid.png" \
+  "$DT/when-the-raid-gives-the-colony-back/clash.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
