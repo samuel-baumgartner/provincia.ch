@@ -1,0 +1,34 @@
+{
+  "slug": "when-the-raid-gives-the-colony-back",
+  "devtalkTitle": "When the Raid Gives the Colony Back",
+  "generatedAt": "2026-12-12T02:08:50.253Z",
+  "platforms": {
+    "reddit": {
+      "title": "[Devlog] When the Raid Gives the Colony Back — Roman colony builder",
+      "body": "Hey — we shipped a new devlog on **Provincia** (Roman colony builder, logistics-heavy).\n\nEnding a raid used to stall a big colony for a second or two while every settler pathfinded back to work. Resume now slices across frames, and raid starts stream banners and meshes instead of hitching the open.\n\nFull post: https://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=reddit&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back\n\nHappy to answer questions about our grid/sim approach. Not trying to spam — genuinely curious what city-builder folks think about this kind of scope."
+    },
+    "x": {
+      "posts": [
+        "New Provincia devlog: When the Raid Gives the Colony Back\n\nEnding a raid used to stall a big colony for a second or two while every settler pathfinded back to work. Resume now slices across frames, and raid starts stream banners and meshes instead of hitching the open.\n\nhttps://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=x&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back\n\n#indiegame #gamedev #citybuilder",
+        "Provincia is a Roman colonia you actually plan — fixed grid, terrace steps, real logistics.\n\nThis week: When the Raid Gives the Colony Back\n\nhttps://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=x&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back",
+        "Building in public. Feedback welcome.\n\nhttps://provincia.ch/?utm_source=x&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back"
+      ]
+    },
+    "discord": {
+      "content": "New Provincia devlog: **When the Raid Gives the Colony Back**\nEnding a raid used to stall a big colony for a second or two while every settler pathfinded back to work. Resume now slices across frames, and raid starts stream banners and meshes instead of hitching the open.\nhttps://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=discord&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back",
+      "embed": {
+        "title": "When the Raid Gives the Colony Back",
+        "description": "Ending a raid used to stall a big colony for a second or two while every settler pathfinded back to work. Resume now slices across frames, and raid starts stream banners and meshes instead of hitching the open.",
+        "url": "https://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=discord&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back"
+      }
+    },
+    "steam": {
+      "title": "Dev Update: When the Raid Gives the Colony Back",
+      "body": "We published a new development update on our site.\n\nEnding a raid used to stall a big colony for a second or two while every settler pathfinded back to work. Resume now slices across frames, and raid starts stream banners and meshes instead of hitching the open.\n\nRead the full post: https://provincia.ch/devtalk/when-the-raid-gives-the-colony-back\n\nWishlist if you want to follow along — we're building a Roman colony builder with systemic city planning."
+    }
+  },
+  "links": {
+    "site": "https://provincia.ch/?utm_source=discord&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back",
+    "devtalk": "https://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=discord&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back"
+  }
+}

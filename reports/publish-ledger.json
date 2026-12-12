@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T22:29:03.074Z",
+  "updatedAt": "2026-12-12T02:08:52.827Z",
   "reddit": {
     "halted": true,
     "haltReason": "Possible shadowban or removal after commenting on t3_1vf4bzu",
@@ -212,6 +212,21 @@
           "ok": true
         },
         "at": "2026-12-07T22:29:03.074Z"
+      },
+      "when-the-raid-gives-the-colony-back": {
+        "discord": "https://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=discord&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back",
+        "x": {
+          "skipped": true,
+          "reason": "X_AUTO_POST=0"
+        },
+        "reddit": {
+          "skipped": true,
+          "reason": "REDDIT_AUTO_POST=0"
+        },
+        "steamReminder": {
+          "ok": true
+        },
+        "at": "2026-12-12T02:08:52.827Z"
       }
     }
   }

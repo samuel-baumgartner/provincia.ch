@@ -1,0 +1,21 @@
+{
+  "slug": "when-the-raid-gives-the-colony-back",
+  "dryRun": false,
+  "results": {
+    "discord": {
+      "ok": true,
+      "url": "https://provincia.ch/devtalk/when-the-raid-gives-the-colony-back?utm_source=discord&utm_medium=social&utm_campaign=when-the-raid-gives-the-colony-back"
+    },
+    "steamReminder": {
+      "ok": true
+    },
+    "x": {
+      "skipped": true,
+      "reason": "X_AUTO_POST=0"
+    },
+    "redditSelf": {
+      "skipped": true,
+      "reason": "REDDIT_AUTO_POST=0"
+    }
+  }
+}
