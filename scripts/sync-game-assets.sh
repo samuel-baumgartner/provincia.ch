@@ -384,4 +384,24 @@ copy_scene "$DT/when-the-raid-gives-the-colony-back/colony.png" \
 copy_file "$GAME/assets/promo/07_battle_clash_mid.png" \
   "$DT/when-the-raid-gives-the-colony-back/clash.png"
 
+# Mid-game without the hitch — busy colony / water / battle / stats stills (never AI)
+copy_scene "$DT/mid-game-without-the-hitch/cover.png" \
+  "$GAME/assets/promo/02_city_timelapse_mid.png" \
+  "$ITCH/01_settlement_overview.png" \
+  "$GAME_DIR/colony-overview.png" \
+  "$DT/cutting-colonist-lag/cover.png"
+copy_scene "$DT/mid-game-without-the-hitch/settlement.png" \
+  "$GAME/assets/promo/01_settlement_orbit_mid.png" \
+  "$DT/cutting-colonist-lag/settlement-orbit.png" \
+  "$DT/soft-music-reloops/settlement-orbit.png"
+copy_scene "$DT/mid-game-without-the-hitch/water.png" \
+  "$GAME/assets/debug/water_polish/pond_far.png" \
+  "$DT/cutting-flowing-water-cost/cover.png"
+copy_scene "$DT/mid-game-without-the-hitch/battle.png" \
+  "$GAME/assets/promo/07_battle_overview_mid.png" \
+  "$GAME_DIR/battle-overview.png"
+copy_scene "$DT/mid-game-without-the-hitch/stats.png" \
+  "$GAME/assets/debug/stats_iter_open_01.png" \
+  "$DT/when-the-colony-talks-back/stats.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
