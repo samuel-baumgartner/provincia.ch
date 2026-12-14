@@ -1,0 +1,21 @@
+{
+  "slug": "mid-game-without-the-hitch",
+  "dryRun": false,
+  "results": {
+    "discord": {
+      "ok": true,
+      "url": "https://provincia.ch/devtalk/mid-game-without-the-hitch?utm_source=discord&utm_medium=social&utm_campaign=mid-game-without-the-hitch"
+    },
+    "steamReminder": {
+      "ok": true
+    },
+    "x": {
+      "skipped": true,
+      "reason": "X_AUTO_POST=0"
+    },
+    "redditSelf": {
+      "skipped": true,
+      "reason": "REDDIT_AUTO_POST=0"
+    }
+  }
+}
