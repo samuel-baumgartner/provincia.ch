@@ -416,4 +416,18 @@ copy_scene "$DT/any-order-unlocks-the-raid/buildings.png" \
   "$GAME_DIR/production.jpg" \
   "$DT/first-steps-with-provincia/cover.png"
 
+# No two soldiers alike — melee / clash / overview stills (never AI)
+copy_scene "$DT/no-two-soldiers-alike/cover.png" \
+  "$GAME/assets/promo/07_battle_melee_mid.png" \
+  "$GAME/assets/promo/itch-refresh-2026-12-16/melee.jpg" \
+  "$GAME/assets/promo/07_battle_clash_mid.png" \
+  "$GAME_DIR/battle-clash.png"
+copy_scene "$DT/no-two-soldiers-alike/clash.png" \
+  "$GAME/assets/promo/07_battle_clash_mid.png" \
+  "$GAME/assets/promo/itch-refresh-2026-12-16/gallery/3_battle.jpg" \
+  "$GAME_DIR/battle-clash.png"
+copy_scene "$DT/no-two-soldiers-alike/overview.png" \
+  "$GAME/assets/promo/07_battle_overview_mid.png" \
+  "$GAME_DIR/battle-overview.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
