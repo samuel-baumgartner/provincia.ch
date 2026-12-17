@@ -404,4 +404,16 @@ copy_scene "$DT/mid-game-without-the-hitch/stats.png" \
   "$GAME/assets/debug/stats_iter_open_01.png" \
   "$DT/when-the-colony-talks-back/stats.png"
 
+# Any order unlocks the raid — apron / settlement / building stills (never AI)
+copy_file "$GAME/assets/promo/07_battle_overview_mid.png" \
+  "$DT/any-order-unlocks-the-raid/cover.png"
+copy_scene "$DT/any-order-unlocks-the-raid/settlement.png" \
+  "$GAME/assets/promo/01_settlement_orbit_mid.png" \
+  "$DT/mid-game-without-the-hitch/settlement.png" \
+  "$DT/cutting-colonist-lag/settlement-orbit.png"
+copy_scene "$DT/any-order-unlocks-the-raid/buildings.png" \
+  "$GAME_DIR/stonehouse.png" \
+  "$GAME_DIR/production.jpg" \
+  "$DT/first-steps-with-provincia/cover.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
