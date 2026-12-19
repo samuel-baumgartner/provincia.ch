@@ -430,4 +430,20 @@ copy_scene "$DT/no-two-soldiers-alike/overview.png" \
   "$GAME/assets/promo/07_battle_overview_mid.png" \
   "$GAME_DIR/battle-overview.png"
 
+# Carts, crates, and curled hands — production / sawmill / colonist stills (never AI)
+copy_scene "$DT/carts-crates-and-curled-hands/cover.png" \
+  "$GAME_DIR/production.jpg" \
+  "$ITCH/05_production.jpg" \
+  "$GAME/assets/images/sawmill-connected-03.png"
+copy_scene "$DT/carts-crates-and-curled-hands/sawmill.png" \
+  "$GAME/assets/images/sawmill-connected-03.png" \
+  "$GAME_DIR/production.jpg"
+copy_scene "$DT/carts-crates-and-curled-hands/colonist.png" \
+  "$GAME_DIR/colonist-working.png" \
+  "$GAME/assets/images/Colonists/roman_colonist_working.png" \
+  "$DT/colonists-and-the-haul-board/colonist-working.png"
+copy_scene "$DT/carts-crates-and-curled-hands/colony.png" \
+  "$DT/colonists-and-the-haul-board/colony-at-work.png" \
+  "$GAME_DIR/colony-overview.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
