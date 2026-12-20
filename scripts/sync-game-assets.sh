@@ -446,4 +446,10 @@ copy_scene "$DT/carts-crates-and-curled-hands/colony.png" \
   "$DT/colonists-and-the-haul-board/colony-at-work.png" \
   "$GAME_DIR/colony-overview.png"
 
+# Before you go — quit feedback dialog captures (never AI)
+copy_file "$GAME/assets/debug/feedback_quit/ask.png" \
+  "$DT/before-you-go/cover.png"
+copy_file "$GAME/assets/debug/feedback_quit/thanks.png" \
+  "$DT/before-you-go/thanks.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
