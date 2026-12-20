@@ -452,4 +452,13 @@ copy_file "$GAME/assets/debug/feedback_quit/ask.png" \
 copy_file "$GAME/assets/debug/feedback_quit/thanks.png" \
   "$DT/before-you-go/thanks.png"
 
+# When the fields resume — forester zone / busy streets after raid (never AI)
+copy_file "$GAME/assets/reference/game_vision/game_vision_05_forester_zone.png" \
+  "$DT/when-the-fields-resume/cover.png"
+copy_scene "$DT/when-the-fields-resume/colony.png" \
+  "$DT/when-the-raid-gives-the-colony-back/colony.png" \
+  "$ITCH/01_settlement_overview.png" \
+  "$GAME_DIR/colony-overview.png" \
+  "$GAME/assets/debug/colony_overview.png"
+
 echo "==> Done. Assets in $SITE_PUBLIC"
