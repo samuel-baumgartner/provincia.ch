@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T19:28:17.825Z",
+  "updatedAt": "2026-12-20T15:02:35.515Z",
   "reddit": {
     "halted": true,
     "haltReason": "Possible shadowban or removal after commenting on t3_1vf4bzu",
@@ -272,6 +272,21 @@
           "ok": true
         },
         "at": "2026-12-17T19:28:17.825Z"
+      },
+      "when-the-fields-resume": {
+        "discord": "https://provincia.ch/devtalk/when-the-fields-resume?utm_source=discord&utm_medium=social&utm_campaign=when-the-fields-resume",
+        "x": {
+          "skipped": true,
+          "reason": "X_AUTO_POST=0"
+        },
+        "reddit": {
+          "skipped": true,
+          "reason": "REDDIT_AUTO_POST=0"
+        },
+        "steamReminder": {
+          "ok": true
+        },
+        "at": "2026-12-20T15:02:35.515Z"
       }
     }
   }
