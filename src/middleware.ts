@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_COOKIE_NAME } from "@/lib/admin-auth";
+import { ADMIN_COOKIE_NAME, isValidAdminCookie } from "@/lib/admin-auth";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const host = request.headers.get("host") ?? "";
   const isDevTalkHost = host.startsWith("devtalk.provincias.ch");
 
@@ -27,7 +27,7 @@ export function middleware(request: NextRequest) {
     !pathname.startsWith("/admin/logout") &&
     !pathname.startsWith("/admin/api/")
   ) {
-    const authed = request.cookies.get(ADMIN_COOKIE_NAME)?.value === "1";
+    const authed = await isValidAdminCookie(request.cookies.get(ADMIN_COOKIE_NAME)?.value);
     if (!authed) {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
@@ -39,4 +39,3 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: ["/((?!_next|api|favicon.ico).*)"],
 };
-

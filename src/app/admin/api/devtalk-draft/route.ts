@@ -1,8 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE_NAME } from "@/lib/admin-auth";
+import { isAdminAuthed } from "@/lib/admin-auth";
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY ?? "";
 const OPENAI_MODEL = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
@@ -60,9 +59,7 @@ function ensureDraftFlag(content: string) {
 }
 
 export async function POST(request: Request) {
-  const cookieStore = await cookies();
-  const isAuthed = cookieStore.get(ADMIN_COOKIE_NAME)?.value === "1";
-  if (!isAuthed) {
+  if (!(await isAdminAuthed())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

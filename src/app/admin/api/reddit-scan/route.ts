@@ -1,8 +1,7 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE_NAME } from "@/lib/admin-auth";
+import { isAdminAuthed } from "@/lib/admin-auth";
 
 function canRunLocalJobs(): boolean {
   return (
@@ -31,8 +30,7 @@ function runScript(scriptPath: string): Promise<{ code: number; stderr: string }
 }
 
 export async function POST() {
-  const cookieStore = await cookies();
-  if (cookieStore.get(ADMIN_COOKIE_NAME)?.value !== "1") {
+  if (!(await isAdminAuthed())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

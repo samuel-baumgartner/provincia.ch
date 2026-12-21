@@ -85,7 +85,9 @@ export async function getMarketingHealth(): Promise<MarketingHealth> {
     X_ACCESS_SECRET: present("X_ACCESS_SECRET"),
     ADMIN_PASSWORD: present("ADMIN_PASSWORD"),
     GITHUB_TOKEN: present("CONTROLS_GITHUB_TOKEN") || present("GITHUB_TOKEN"),
-    UPSTASH_REDIS: present("UPSTASH_REDIS_REST_URL") && present("UPSTASH_REDIS_REST_TOKEN"),
+    UPSTASH_REDIS:
+      (present("UPSTASH_REDIS_REST_URL") && present("UPSTASH_REDIS_REST_TOKEN")) ||
+      (present("KV_REST_API_URL") && present("KV_REST_API_TOKEN")),
   };
 
   const profileDir = path.resolve(

@@ -11,11 +11,11 @@ import {
 } from "@/lib/perf-reports";
 
 /**
- * Anonymous game performance reports (schema v1).
+ * Anonymous game session reports (schema v1 & v2).
  *
- * POST JSON ≤ 64 KiB → 204 stored · 400 schema failure · 413 too large ·
- * 429 rate-limited (30/hour per salted IP hash) · 503 storage unavailable.
- * A repeated `session_id` within 48 h (client retry) also gets 204 but is not stored twice.
+ * POST JSON ≤ 128 KiB → 204 stored/upserted · 400 schema failure · 413 too large ·
+ * 429 rate-limited (120/hour per salted IP hash) · 503 storage unavailable.
+ * Repeated posts for the same `session_id` upsert in place without double-counting totals.
  * Other methods get Next.js' automatic 405.
  */
 

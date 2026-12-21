@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
 import Image from "next/image";
-import { ADMIN_COOKIE_NAME } from "@/lib/admin-auth";
+import { isAdminAuthed } from "@/lib/admin-auth";
 import { MARKETING_SECTIONS } from "@/lib/marketing-hub";
 import { getRedditReport } from "@/lib/reddit-report";
 import { getLatestSocialDraft } from "@/lib/social-drafts";
@@ -21,8 +20,7 @@ type AdminPageProps = {
 };
 
 export default async function AdminDashboard({ searchParams }: AdminPageProps) {
-  const [{ error }, cookieStore] = await Promise.all([searchParams, cookies()]);
-  const isAuthed = cookieStore.get(ADMIN_COOKIE_NAME)?.value === "1";
+  const [{ error }, isAuthed] = await Promise.all([searchParams, isAdminAuthed()]);
 
   if (!isAuthed) {
     return (

@@ -71,11 +71,19 @@ export const MARKETING_SECTIONS: MarketingSection[] = [
   },
   {
     id: "performance",
-    title: "Performance",
+    title: "Telemetry",
     href: "/admin/performance",
-    description: "Anonymous in-game frame-time reports: hardware, spikes, colony size.",
+    description: "Playtime, tutorial funnel, crashes, errors, hardware & frame spikes.",
     status: "active",
-    statusLabel: "Active — reports at /admin/performance",
+    statusLabel: "Active — telemetry at /admin/performance",
+  },
+  {
+    id: "feedback",
+    title: "Feedback",
+    href: "/admin/feedback",
+    description: "In-game bug reports & feedback with screenshots, saves, and logs.",
+    status: "active",
+    statusLabel: "Active — reports at /admin/feedback",
   },
   {
     id: "steam",

@@ -42,15 +42,21 @@ function counterKey(day: string, platform: string, source: string) {
   return `dl:${day}:${platform}:${source}`;
 }
 
+function upstashUrl(): string {
+  return (process.env.UPSTASH_REDIS_REST_URL?.trim() || process.env.KV_REST_API_URL?.trim() || "").replace(/\/+$/, "");
+}
+
+function upstashToken(): string {
+  return process.env.UPSTASH_REDIS_REST_TOKEN?.trim() || process.env.KV_REST_API_TOKEN?.trim() || "";
+}
+
 function upstashConfigured() {
-  return Boolean(
-    process.env.UPSTASH_REDIS_REST_URL?.trim() && process.env.UPSTASH_REDIS_REST_TOKEN?.trim(),
-  );
+  return Boolean(upstashUrl() && upstashToken());
 }
 
 async function upstashCommand(command: string[]): Promise<unknown> {
-  const base = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  const base = upstashUrl();
+  const token = upstashToken();
   if (!base || !token) return null;
 
   const res = await fetch(base, {
@@ -74,8 +80,8 @@ async function upstashCommand(command: string[]): Promise<unknown> {
 }
 
 async function upstashPipeline(commands: string[][]): Promise<unknown[] | null> {
-  const base = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  const base = upstashUrl();
+  const token = upstashToken();
   if (!base || !token) return null;
 
   const res = await fetch(`${base}/pipeline`, {
