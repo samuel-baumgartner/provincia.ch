@@ -12,6 +12,8 @@ import {
   heroTagline,
   heroTaglineAccent,
   landingFeatures,
+  playHint,
+  playUrl,
 } from "@/lib/game-content";
 import { getAllDevTalkMeta } from "@/lib/devtalks";
 
@@ -59,8 +61,14 @@ export default function Home() {
 
           <div className="animate-hero-rise-delay-2 mt-2 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="/#download"
+              href={playUrl}
               className="min-w-[10rem] rounded-md bg-cypress px-6 py-3 text-sm font-semibold tracking-wide text-ink transition hover:bg-cypress-bright"
+            >
+              Play in your browser
+            </a>
+            <a
+              href="/#download"
+              className="min-w-[10rem] rounded-md border border-stone/35 bg-ink/50 px-6 py-3 text-sm font-semibold tracking-wide text-stone backdrop-blur transition hover:border-stone/60"
             >
               Download
             </a>
@@ -73,7 +81,7 @@ export default function Home() {
           </div>
 
           <p className="animate-hero-rise-delay-2 mt-3 text-xs font-medium uppercase tracking-[0.2em] text-stone-muted/80">
-            Free pre-alpha · Steam — soon
+            Free pre-alpha · Computer and phone · Steam — soon
           </p>
         </div>
       </section>
@@ -148,10 +156,19 @@ export default function Home() {
       <section id="download" className="scroll-mt-20 border-t border-ink-border bg-ink-elevated/30">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <h2 className="font-display text-center text-3xl font-semibold tracking-tight text-stone md:text-4xl">
-            Download
+            Play or download
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-stone-muted md:text-lg">
-            Play the current Godot build on your machine — Windows, macOS, or Linux.
+          <div className="mt-8 text-center">
+            <a
+              href={playUrl}
+              className="inline-block rounded-md bg-cypress px-8 py-4 text-base font-semibold tracking-wide text-ink transition hover:bg-cypress-bright"
+            >
+              Play in your browser
+            </a>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-stone-muted">{playHint}</p>
+          </div>
+          <p className="mx-auto mt-10 max-w-xl text-center text-stone-muted md:text-lg">
+            Or download the full version for Windows, macOS or Linux. It has the best graphics.
           </p>
           <div className="mt-10">
             <DownloadBuilds />

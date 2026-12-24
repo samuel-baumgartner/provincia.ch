@@ -11,6 +11,8 @@ import {
   gamePitch,
   gameSystems,
   landingFeatures,
+  playHint,
+  playUrl,
 } from "@/lib/game-content";
 
 export const metadata: Metadata = {
@@ -149,9 +151,15 @@ export default function GamePage() {
 
       <section id="download" className="scroll-mt-20 border-t border-ink-border">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="font-display text-2xl font-semibold text-stone">Download</h2>
+          <h2 className="font-display text-2xl font-semibold text-stone">Play or download</h2>
           <p className="mt-3 max-w-2xl text-stone-muted">
-            Grab the current pre-alpha build for your platform. Free — expect bugs.
+            <a href={playUrl} className="font-semibold text-cypress-bright hover:underline">
+              Play in your browser
+            </a>
+            . {playHint}
+          </p>
+          <p className="mt-3 max-w-2xl text-stone-muted">
+            Or download the free pre-alpha build for your platform. Expect bugs.
           </p>
           <div className="mt-8">
             <DownloadBuilds compact />

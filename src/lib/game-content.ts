@@ -120,7 +120,13 @@ export const coreLoop = [
 ];
 
 export const developmentStatus =
-  "Provincia is in active pre-alpha. Core placement, water, housing layout, colonist logistics, and battles are playable in the Godot build. Download a build below — expect bugs. No Steam page yet.";
+  "Provincia is in active pre-alpha. Core placement, water, housing layout, colonist logistics, and battles are playable in the Godot build. Play it in your browser or download it for free. Expect bugs. No Steam page yet.";
+
+/** The browser version. Link with <a>, not next/link: the page needs its own response headers. */
+export const playUrl = "/play";
+
+export const playHint =
+  "Runs on a computer or a phone, with nothing to install. The first visit loads about 145 MB on a computer and 65 to 100 MB on a phone.";
 
 export const downloadReleaseTag = "656efbf";
 

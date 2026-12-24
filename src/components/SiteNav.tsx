@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { playUrl } from "@/lib/game-content";
 
 const links = [
   { href: "/#features", label: "Features" },
@@ -15,8 +16,6 @@ export default function SiteNav() {
   if (pathname?.startsWith("/admin")) {
     return null;
   }
-
-  const onHome = pathname === "/";
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-border/60 bg-ink/85 backdrop-blur-md">
@@ -32,7 +31,7 @@ export default function SiteNav() {
             const isHash = link.href.startsWith("/#");
             const active = !isHash && pathname === link.href;
             return (
-              <li key={link.href} className={isHash && !onHome ? "hidden sm:block" : undefined}>
+              <li key={link.href} className={isHash ? "hidden sm:block" : undefined}>
                 {isHash ? (
                   <a
                     href={link.href}
@@ -53,12 +52,20 @@ export default function SiteNav() {
               </li>
             );
           })}
-          <li>
+          <li className="hidden sm:block">
             <a
               href="/#download"
-              className="rounded-md bg-cypress px-3.5 py-1.5 text-sm font-semibold text-ink transition hover:bg-cypress-bright sm:px-4 sm:py-2"
+              className="text-sm text-stone-muted transition hover:text-cypress-bright"
             >
               Download
+            </a>
+          </li>
+          <li>
+            <a
+              href={playUrl}
+              className="rounded-md bg-cypress px-3.5 py-1.5 text-sm font-semibold text-ink transition hover:bg-cypress-bright sm:px-4 sm:py-2"
+            >
+              Play
             </a>
           </li>
         </ul>

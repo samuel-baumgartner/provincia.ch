@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { developmentStatus } from "@/lib/game-content";
+import { developmentStatus, playUrl } from "@/lib/game-content";
 
 export default function SiteFooter() {
   return (
@@ -15,6 +15,11 @@ export default function SiteFooter() {
           <div className="space-y-2">
             <p className="font-semibold text-stone">Explore</p>
             <ul className="space-y-1.5 text-stone-muted">
+              <li>
+                <a href={playUrl} className="transition hover:text-cypress-bright">
+                  Play in your browser
+                </a>
+              </li>
               <li>
                 <Link href="/#download" className="transition hover:text-cypress-bright">
                   Download
@@ -50,7 +55,7 @@ export default function SiteFooter() {
           <div className="space-y-2">
             <p className="font-semibold text-stone">Status</p>
             <ul className="space-y-1.5 text-stone-muted">
-              <li>Pre-alpha — free download</li>
+              <li>Pre-alpha — free to play</li>
               <li>Steam — coming later</li>
             </ul>
           </div>
