@@ -70,6 +70,14 @@ export const MARKETING_SECTIONS: MarketingSection[] = [
     statusLabel: "Active — counts at /admin/downloads",
   },
   {
+    id: "players",
+    title: "Players",
+    href: "/admin/players",
+    description: "Who played, on what, for how long, and what they did. Visits of /play.",
+    status: "active",
+    statusLabel: "Active: every play session at /admin/players",
+  },
+  {
     id: "performance",
     title: "Telemetry",
     href: "/admin/performance",

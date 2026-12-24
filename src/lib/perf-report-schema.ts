@@ -579,6 +579,9 @@ export function osBucket(os: string): string {
   if (s.includes("windows")) return "Windows";
   if (s.includes("mac") || s.includes("os x") || s.includes("darwin")) return "macOS";
   if (s.includes("linux")) return "Linux";
+  if (s === "web") return "Browser";
+  if (s.includes("android")) return "Android";
+  if (s === "ios") return "iOS";
   if (!s) return "unknown";
   return "other";
 }

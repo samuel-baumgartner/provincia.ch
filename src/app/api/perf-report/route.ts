@@ -9,11 +9,12 @@ import {
   perfStorageMode,
   storePerfReport,
 } from "@/lib/perf-reports";
+import { describeBrowser } from "@/lib/session-origin";
 
 /**
  * Anonymous game session reports (schema v1 & v2).
  *
- * POST JSON ≤ 128 KiB → 204 stored/upserted · 400 schema failure · 413 too large ·
+ * POST JSON ≤ 128 KiB → 200 stored/upserted · 400 schema failure · 413 too large ·
  * 429 rate-limited (120/hour per salted IP hash) · 503 storage unavailable.
  * Repeated posts for the same `session_id` upsert in place without double-counting totals.
  * Other methods get Next.js' automatic 405.
@@ -103,6 +104,10 @@ export async function POST(request: Request) {
     throw err;
   }
 
+  if (report.platform.os === "Web" && !report.platform.os_version) {
+    report.platform.os_version = describeBrowser(request.headers.get("user-agent") ?? "");
+  }
+
   try {
     await storePerfReport(report);
   } catch (err) {
@@ -110,5 +115,6 @@ export async function POST(request: Request) {
     return errorResponse(503, "storage unavailable");
   }
 
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  // Never without a body: in browsers the game takes a 204 for a lost connection and sends again.
+  return new Response("stored", { status: 200, headers: { "Cache-Control": "no-store" } });
 }

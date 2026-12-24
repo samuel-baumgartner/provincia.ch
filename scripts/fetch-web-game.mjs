@@ -61,11 +61,15 @@ writeJson("page.json", pageData);
 // Added to a phone's home screen, the game opens /play and not the folder of one version.
 writeJson("manifest.json", { ...readJson("manifest.json"), start_url: "/play", scope: "/play" });
 
+const counter = fs.readFileSync(path.join(root, "scripts/play-counter.js"), "utf8");
+
 // The page is served at /play, its files at /play/<version>/.
 const head = `
 		<base href="/play/${game.version}/">
 		<meta name="description" content="Play Provincia, a Roman colony builder, in your browser, on a computer or a phone.">
-		<link rel="canonical" href="https://provincia.ch/play">`;
+		<link rel="canonical" href="https://provincia.ch/play">
+		<script>
+${counter}		</script>`;
 const pagePath = path.join(outDir, "index.html");
 const page = fs.readFileSync(pagePath, "utf8");
 const marker = '<meta charset="utf-8">';

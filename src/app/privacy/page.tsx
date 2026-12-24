@@ -19,10 +19,11 @@ export default function PrivacyPage() {
           Game performance reports
         </h2>
         <p className="mt-4 leading-relaxed text-stone-muted">
-          The game sends an anonymous performance report at the end of a play session so slow
-          frames can be found and fixed. A report contains frame times, basic hardware details
-          (operating system, CPU, GPU, memory, display settings) and the size of your colony when a
-          slow frame happened. It contains no personal data: no name, account, file paths or save
+          The game sends an anonymous report during and at the end of a play session, so that slow
+          frames can be found and fixed and we can see where players get stuck. A report contains frame times, basic hardware details
+          (operating system or browser, CPU, GPU, memory, display settings), how long you played, and
+          what happened in the colony: tutorial steps, goals, buildings placed, battles and the size
+          of your colony. It contains no personal data: no name, account, file paths or save
           contents, only a random install ID created on your computer. Your IP address is not
           stored. You can turn the reports off at any time in the game&apos;s settings; turning them
           back on creates a new random ID.
@@ -41,7 +42,9 @@ export default function PrivacyPage() {
 
         <h2 className="mt-10 font-display text-2xl font-semibold text-stone">This website</h2>
         <p className="mt-4 leading-relaxed text-stone-muted">
-          The site counts downloads per platform and by coarse source (for example &ldquo;reddit&rdquo;),
+          The page of the browser version counts how often it is opened, how often the game is
+          started and how often a colony is reached, on phones and on computers. These are daily
+          totals that say nothing about you. The site counts downloads per platform and by coarse source (for example &ldquo;reddit&rdquo;),
           remembered in your browser&apos;s session storage rather than a cookie, and uses Vercel
           Analytics for anonymous page views.
         </p>

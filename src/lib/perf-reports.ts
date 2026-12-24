@@ -5,6 +5,12 @@ import {
   type PerfReport,
   type StoredPerfReport,
 } from "@/lib/perf-report-schema";
+import {
+  looksAutomated,
+  sessionOrigins,
+  type InstallLabel,
+  type SessionOrigin,
+} from "@/lib/session-origin";
 
 /**
  * Storage and aggregation for anonymous game session reports (schema v1 & v2).
@@ -25,6 +31,10 @@ const CHUNK_SIZE = 200;
 const KEY_LEGACY_REPORTS = "perf:reports";
 const KEY_SESSIONS = "perf:sessions";
 const KEY_SESSION_ORDER = "perf:session_order";
+/** Sessions of people only, so that thousands of test runs cannot push them out of the sample. */
+const KEY_PLAY_ORDER = "perf:play_order";
+/** install_id → "team" | "player", set by hand in the admin. */
+const KEY_INSTALL_LABELS = "perf:install_labels";
 const KEY_INSTALLS = "perf:installs";
 const KEY_TOTAL = "perf:total";
 const KEY_BY_DAY = "perf:by_day";
@@ -85,6 +95,7 @@ type MemoryStore = {
   sessions: Map<string, string>;
   order: string[];
   installs: Set<string>;
+  labels: Record<string, InstallLabel>;
   total: number;
   byDay: Map<string, number>;
   byOs: Map<string, number>;
@@ -100,6 +111,7 @@ function memory(): MemoryStore {
       sessions: new Map(),
       order: [],
       installs: new Set(),
+      labels: {},
       total: 0,
       byDay: new Map(),
       byOs: new Map(),
@@ -315,7 +327,7 @@ export async function storePerfReport(report: PerfReport): Promise<{ created: bo
   if (!templateJson.startsWith(RECEIVED_AT_PREFIX)) {
     throw new PerfStorageError("unexpected template prefix");
   }
-  const [codeRaw] = await upstashPipeline([
+  const commands: (string | number)[][] = [
     [
       "EVAL",
       UPSERT_SESSION_LUA,
@@ -338,32 +350,21 @@ export async function storePerfReport(report: PerfReport): Promise<{ created: bo
       MAX_STORED_REPORTS,
       RECEIVED_AT_SENTINEL,
     ],
-  ]);
+  ];
+  if (!looksAutomated(report)) {
+    commands.push(
+      ["ZADD", KEY_PLAY_ORDER, nowMs, report.session_id],
+      ["ZREMRANGEBYRANK", KEY_PLAY_ORDER, 0, -(ADMIN_SAMPLE_SIZE + 1)],
+    );
+  }
+  const [codeRaw] = await upstashPipeline(commands);
   const code = Number(codeRaw) || 0;
   return { created: code === 2, updated: code >= 1 };
 }
 
 // ---------------------------------------------------------------- Admin read side
 
-function hashReplyToRecord(raw: unknown): Record<string, number> {
-  const out: Record<string, number> = {};
-  if (Array.isArray(raw)) {
-    for (let i = 0; i + 1 < raw.length; i += 2) out[String(raw[i])] = Number(raw[i + 1]) || 0;
-  } else if (raw && typeof raw === "object") {
-    for (const [k, v] of Object.entries(raw)) out[k] = Number(v) || 0;
-  }
-  return out;
-}
-
-type RawPerfData = {
-  total: number;
-  storedCount: number;
-  uniqueInstallsAllTime: number;
-  byDay: Record<string, number>;
-  byOs: Record<string, number>;
-  byGpuVendor: Record<string, number>;
-  sample: StoredPerfReport[];
-};
+type RawPerfData = { sample: StoredPerfReport[] };
 
 function parseReports(lines: string[]): StoredPerfReport[] {
   const out: StoredPerfReport[] = [];
@@ -386,38 +387,14 @@ async function readRawPerfData(): Promise<RawPerfData> {
       .slice(0, ADMIN_SAMPLE_SIZE)
       .map((id) => m.sessions.get(id) ?? "")
       .filter(Boolean);
-    return {
-      total: m.total,
-      storedCount: m.sessions.size,
-      uniqueInstallsAllTime: m.installs.size,
-      byDay: Object.fromEntries(m.byDay),
-      byOs: Object.fromEntries(m.byOs),
-      byGpuVendor: Object.fromEntries(m.byGpuVendor),
-      sample: parseReports(lines),
-    };
+    return { sample: parseReports(lines) };
   }
-  if (mode === "unavailable") {
-    return {
-      total: 0,
-      storedCount: 0,
-      uniqueInstallsAllTime: 0,
-      byDay: {},
-      byOs: {},
-      byGpuVendor: {},
-      sample: [],
-    };
-  }
+  if (mode === "unavailable") return { sample: [] };
 
-  const [totalRaw, zcardRaw, legacyLenRaw, installsRaw, dayRaw, osRaw, vendorRaw] =
-    await upstashPipeline([
-      ["GET", KEY_TOTAL],
-      ["ZCARD", KEY_SESSION_ORDER],
-      ["LLEN", KEY_LEGACY_REPORTS],
-      ["SCARD", KEY_INSTALLS],
-      ["HGETALL", KEY_BY_DAY],
-      ["HGETALL", KEY_BY_OS],
-      ["HGETALL", KEY_BY_GPU_VENDOR],
-    ]);
+  const [zcardRaw, legacyLenRaw] = await upstashPipeline([
+    ["ZCARD", KEY_SESSION_ORDER],
+    ["LLEN", KEY_LEGACY_REPORTS],
+  ]);
 
   const v2Count = Number(zcardRaw) || 0;
   const legacyCount = Number(legacyLenRaw) || 0;
@@ -426,8 +403,11 @@ async function readRawPerfData(): Promise<RawPerfData> {
 
   if (v2Count > 0) {
     const want = Math.min(v2Count, ADMIN_SAMPLE_SIZE);
-    const [idsRaw] = await upstashPipeline([["ZREVRANGE", KEY_SESSION_ORDER, 0, want - 1]]);
-    const ids = Array.isArray(idsRaw) ? idsRaw.map(String) : [];
+    const idLists = await upstashPipeline([
+      ["ZREVRANGE", KEY_SESSION_ORDER, 0, want - 1],
+      ["ZREVRANGE", KEY_PLAY_ORDER, 0, ADMIN_SAMPLE_SIZE - 1],
+    ]);
+    const ids = [...new Set(idLists.flatMap((list) => (Array.isArray(list) ? list.map(String) : [])))];
     for (let start = 0; start < ids.length; start += CHUNK_SIZE) {
       const slice = ids.slice(start, start + CHUNK_SIZE);
       const [chunk] = await upstashPipeline([["HMGET", KEY_SESSIONS, ...slice]]);
@@ -465,15 +445,7 @@ async function readRawPerfData(): Promise<RawPerfData> {
     }
   }
 
-  return {
-    total: Number(totalRaw) || 0,
-    storedCount: v2Count + legacyCount,
-    uniqueInstallsAllTime: Number(installsRaw) || 0,
-    byDay: hashReplyToRecord(dayRaw),
-    byOs: hashReplyToRecord(osRaw),
-    byGpuVendor: hashReplyToRecord(vendorRaw),
-    sample: parseReports(lines),
-  };
+  return { sample: parseReports(lines) };
 }
 
 // ---------------------------------------------------------------- Aggregation
@@ -511,7 +483,67 @@ export type GroupedErrorRow = {
   lastSeen: string;
 };
 
+export type OriginFilter = SessionOrigin | "played" | "all";
+export type OriginCounts = Record<SessionOrigin, number>;
+
+const matches = (origin: SessionOrigin, filter: OriginFilter) =>
+  filter === "all" || (filter === "played" ? origin !== "test" : origin === filter);
+
+export function parseOriginFilter(value: unknown): OriginFilter {
+  return value === "player" || value === "team" || value === "test" || value === "all"
+    ? value
+    : "played";
+}
+
+export async function setInstallLabel(installId: string, label: InstallLabel): Promise<void> {
+  if (perfStorageMode() === "memory") memory().labels[installId] = label;
+  else await upstashPipeline([["HSET", KEY_INSTALL_LABELS, installId, label]]);
+}
+
+async function readInstallLabels(): Promise<Record<string, InstallLabel>> {
+  const mode = perfStorageMode();
+  if (mode === "memory") return memory().labels;
+  if (mode === "unavailable") return {};
+  const [reply] = await upstashPipeline([["HGETALL", KEY_INSTALL_LABELS]]);
+  const flat = Array.isArray(reply) ? reply.map(String) : [];
+  const labels: Record<string, InstallLabel> = {};
+  for (let i = 0; i + 1 < flat.length; i += 2) labels[flat[i]] = flat[i + 1] === "team" ? "team" : "player";
+  return labels;
+}
+
+export type PlaySession = StoredPerfReport & { origin: SessionOrigin };
+
+/** The stored sessions with their origin, newest first. */
+async function readSessions(): Promise<PlaySession[]> {
+  const [raw, labels] = await Promise.all([readRawPerfData(), readInstallLabels()]);
+  const origins = sessionOrigins(raw.sample, labels);
+  const lastSeen = (r: StoredPerfReport) => r.updated_at || r.received_at;
+  return raw.sample
+    .map((r) => ({ ...r, origin: origins.get(r.session_id) ?? "player" }))
+    .sort((a, b) => (lastSeen(a) < lastSeen(b) ? 1 : -1));
+}
+
+function countOrigins(sessions: PlaySession[]): OriginCounts {
+  const counts: OriginCounts = { player: 0, team: 0, test: 0 };
+  for (const s of sessions) counts[s.origin] += 1;
+  return counts;
+}
+
+export async function getPlaySessions(
+  filter: OriginFilter,
+): Promise<{ sessions: PlaySession[]; origins: OriginCounts; error: string | null }> {
+  try {
+    const all = await readSessions();
+    return { sessions: all.filter((s) => matches(s.origin, filter)), origins: countOrigins(all), error: null };
+  } catch (err) {
+    const error = err instanceof Error ? err.message : "read failed";
+    console.error("getPlaySessions failed", error);
+    return { sessions: [], origins: { player: 0, team: 0, test: 0 }, error };
+  }
+}
+
 export type PerfStats = {
+  origins: OriginCounts;
   mode: PerfStorageMode;
   error: string | null;
   total: number;
@@ -609,23 +641,20 @@ function bucketRows(order: string[], acc: Map<string, BucketAcc>): SpikeBucketRo
     });
 }
 
-export async function getPerfStats(): Promise<PerfStats> {
+/** Everything is counted from the stored sessions that pass the filter. */
+export async function getPerfStats(filter: OriginFilter = "all"): Promise<PerfStats> {
   const mode = perfStorageMode();
-  let raw: RawPerfData = {
-    total: 0,
-    storedCount: 0,
-    uniqueInstallsAllTime: 0,
-    byDay: {},
-    byOs: {},
-    byGpuVendor: {},
-    sample: [],
+  const { sessions, origins, error } = await getPlaySessions(filter);
+  const byDay: Record<string, number> = {};
+  const byOs: Record<string, number> = {};
+  const byGpuVendor: Record<string, number> = {};
+  const add = (counts: Record<string, number>, key: string) => {
+    counts[key] = (counts[key] ?? 0) + 1;
   };
-  let error: string | null = null;
-  try {
-    raw = await readRawPerfData();
-  } catch (err) {
-    error = err instanceof Error ? err.message : "read failed";
-    console.error("getPerfStats failed", error);
+  for (const r of sessions) {
+    add(byDay, r.received_at?.slice(0, 10) || "unknown");
+    add(byOs, osBucket(r.platform?.os ?? ""));
+    add(byGpuVendor, gpuVendorBucket(r.platform?.gpu_vendor ?? "", r.platform?.gpu ?? ""));
   }
 
   const gpu: Record<string, number> = {};
@@ -668,7 +697,7 @@ export async function getPerfStats(): Promise<PerfStats> {
   let tutorialCompletedSessions = 0;
   let totalSpikes = 0;
 
-  for (const r of raw.sample) {
+  for (const r of sessions) {
     const gpuName = r.platform?.gpu || "unknown";
     gpu[gpuName] = (gpu[gpuName] ?? 0) + 1;
     const coreKey = String(r.platform?.cpu_cores || "unknown");
@@ -805,18 +834,19 @@ export async function getPerfStats(): Promise<PerfStats> {
   return {
     mode,
     error,
-    total: raw.total,
-    storedCount: raw.storedCount,
-    sampleSize: raw.sample.length,
-    uniqueInstalls: Math.max(raw.uniqueInstallsAllTime, installCounts.size),
+    origins,
+    total: sessions.length,
+    storedCount: origins.player + origins.team + origins.test,
+    sampleSize: sessions.length,
+    uniqueInstalls: installCounts.size,
     returningInstalls,
     durationS: quantiles(durations),
     byEndReason: toRows(endReasons),
     byMode: toRows(modes),
     byLocale: toRows(locales),
-    byDay: toRows(raw.byDay, true).slice(0, 30),
-    byOs: toRows(raw.byOs),
-    byGpuVendor: toRows(raw.byGpuVendor),
+    byDay: toRows(byDay, true).slice(0, 30),
+    byOs: toRows(byOs),
+    byGpuVendor: toRows(byGpuVendor),
     byGpu: toRows(gpu).slice(0, 20),
     byCores: toRows(cores).sort((a, b) => (Number(a.key) || 0) - (Number(b.key) || 0)),
     acrossReports: { p50: quantiles(p50s), p99: quantiles(p99s), over50PerMin: quantiles(o50) },
@@ -878,6 +908,6 @@ export async function getPerfStats(): Promise<PerfStats> {
       .sort((a, b) => b.sessions - a.sessions || b.occurrences - a.occurrences)
       .slice(0, 30),
     crashSessions,
-    recent: raw.sample.slice(0, 50),
+    recent: sessions.slice(0, 50),
   };
 }

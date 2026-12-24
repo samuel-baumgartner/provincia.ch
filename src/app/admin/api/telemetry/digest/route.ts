@@ -1,6 +1,6 @@
 import { isAdminOrAgentRequest } from "@/lib/admin-auth";
 import { listFeedbackReports } from "@/lib/feedback-reports";
-import { getPerfStats } from "@/lib/perf-reports";
+import { getPerfStats, parseOriginFilter } from "@/lib/perf-reports";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,14 +8,16 @@ export const dynamic = "force-dynamic";
 /**
  * Agent-first telemetry & bug digest.
  * Auth: admin session cookie OR `Authorization: Bearer <AGENT_API_TOKEN || ADMIN_PASSWORD>`.
+ * `?show=played` leaves out our automated test runs (also: player, team, test, all = default).
  */
 export async function GET(request: Request) {
   if (!(await isAdminOrAgentRequest(request))) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
 
+  const show = new URL(request.url).searchParams.get("show");
   const [stats, openFeedback] = await Promise.all([
-    getPerfStats(),
+    getPerfStats(show ? parseOriginFilter(show) : "all"),
     listFeedbackReports({ status: "open", limit: 50 }),
   ]);
 
@@ -23,6 +25,7 @@ export async function GET(request: Request) {
     generated_at: new Date().toISOString(),
     storage_mode: stats.mode,
     summary: {
+      sessions_by_origin: stats.origins,
       total_sessions: stats.total,
       stored_sessions: stats.storedCount,
       sample_size: stats.sampleSize,

@@ -4,10 +4,12 @@ import {
   FRAME_BUDGET_MS,
   getPerfStats,
   over50PerMinute,
+  parseOriginFilter,
   type CountRow,
   type SpikeBucketRow,
 } from "@/lib/perf-reports";
 import { StatusBadge } from "../AdminShell";
+import OriginTabs from "../OriginTabs";
 
 export const dynamic = "force-dynamic";
 
@@ -91,10 +93,11 @@ function BucketTable({ label, rows }: { label: string; rows: SpikeBucketRow[] })
   );
 }
 
-export default async function AdminPerformancePage() {
+export default async function AdminPerformancePage({ searchParams }: PageProps<"/admin/performance">) {
   if (!(await isAdminAuthed())) redirect("/admin");
 
-  const stats = await getPerfStats();
+  const filter = parseOriginFilter((await searchParams).show);
+  const stats = await getPerfStats(filter);
   const modeLabel =
     stats.mode === "redis"
       ? "Upstash Redis"
@@ -115,7 +118,7 @@ export default async function AdminPerformancePage() {
           <p className="mt-1 text-sm text-neutral-400">
             Session reports posted to <code className="text-cyan-200">/api/perf-report</code> (schema
             v1 &amp; v2, live upsert by <code className="text-neutral-300">session_id</code>). Aggregates
-            cover the newest {stats.sampleSize} stored sessions.
+            cover {stats.sampleSize} of {stats.storedCount} stored sessions.
           </p>
         </div>
         <a
@@ -127,6 +130,8 @@ export default async function AdminPerformancePage() {
           Agent JSON Digest ↗
         </a>
       </header>
+
+      <OriginTabs path="/admin/performance" active={filter} origins={stats.origins} />
 
       {stats.mode === "unavailable" ? (
         <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-5 text-sm text-amber-100/90">
@@ -476,7 +481,8 @@ export default async function AdminPerformancePage() {
                         {r.gameplay?.tutorial?.step_id ? ` (${r.gameplay.tutorial.step_id})` : ""}
                       </td>
                       <td className={`${TD} text-xs`}>
-                        {r.platform?.os || "—"} · {r.game_version || "—"}
+                        {[r.platform?.os, r.platform?.os_version].filter(Boolean).join(" ") || "—"} ·{" "}
+                        {r.game_version || "—"}
                       </td>
                       <td className={`${TD} font-mono text-xs`}>
                         {fmtDuration(r.session?.duration_s ?? 0)}
