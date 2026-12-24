@@ -28,6 +28,17 @@ export default function PrivacyPage() {
           back on creates a new random ID.
         </p>
 
+        <h2 className="mt-10 font-display text-2xl font-semibold text-stone">
+          Continue on another device
+        </h2>
+        <p className="mt-4 leading-relaxed text-stone-muted">
+          Your colonies are saved on your own device. Only when you choose &ldquo;Continue on another
+          device&rdquo; does the game send one colony to this website. It is encrypted before it is
+          sent. Only the code or link you are shown can open it, and that code is never sent to us, so
+          we cannot read your colony. It is deleted after 24 hours. If you save the colony as a file
+          instead, nothing is sent.
+        </p>
+
         <h2 className="mt-10 font-display text-2xl font-semibold text-stone">This website</h2>
         <p className="mt-4 leading-relaxed text-stone-muted">
           The site counts downloads per platform and by coarse source (for example &ldquo;reddit&rdquo;),
