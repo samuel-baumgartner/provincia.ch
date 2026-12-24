@@ -68,12 +68,12 @@ Ledger: `reports/publish-ledger.json` (committed by Actions).
 `pnpm build` first runs `scripts/fetch-web-game.mjs`: it downloads the release file named in `web-game.json`, checks it and unpacks it to `public/play/` (not in git). To put a new version online:
 
 ```bash
-tools/portable/build_portable.sh web                      # in the game repository
+tools/portable/build_portable.sh web web-phone            # in the game repository
 scripts/publish-web-game.sh <game>/dist/provincia/web      # here: uploads it, updates web-game.json
 git commit web-game.json && git push
 ```
 
-One first visit transfers about 250 MB. Later visits use the browser's cache until the version changes.
+Computers start the PC version. Phones choose between light, medium and full. One first visit transfers about 145 MB on a computer and 65 to 100 MB on a phone. Later visits use the browser's cache until the version changes.
 
 ## Download analytics
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Upload a browser build of the game and point /play at it.
-# Usage: scripts/publish-web-game.sh <folder made by the game's tools/portable/build_portable.sh web>
+# Usage: scripts/publish-web-game.sh <folder made by the game's tools/portable/build_portable.sh web web-phone>
 # Afterwards commit and push web-game.json; Vercel then puts it online.
 set -euo pipefail
 build="$(cd "${1:?folder of the browser build}" && pwd)"
 cd "$(dirname "$0")/.."
-[[ -f "$build/index.pck" && -f "$build/index.html" ]] || { echo "No browser build in $build" >&2; exit 1; }
+[[ -f "$build/index.pck" && -f "$build/phone-light.pck" && -f "$build/phone-full.pck" && -f "$build/page.json" ]] || { echo "No browser build in $build" >&2; exit 1; }
 repo="samuel-baumgartner/provincia.ch"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
