@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# browser version of the game, fetched by scripts/fetch-web-game.mjs
+/public/play/

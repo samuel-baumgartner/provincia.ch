@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "game:fetch": "node scripts/fetch-web-game.mjs",
+    "build": "node scripts/fetch-web-game.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "reddit:scan": "node scripts/reddit-opportunity-bot.mjs",

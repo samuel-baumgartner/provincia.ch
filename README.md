@@ -63,6 +63,18 @@ Warm the Reddit account manually (age + karma gates default to 30d / 100 karma) 
 
 Ledger: `reports/publish-ledger.json` (committed by Actions).
 
+## Browser version (`/play`)
+
+`pnpm build` first runs `scripts/fetch-web-game.mjs`: it downloads the release file named in `web-game.json`, checks it and unpacks it to `public/play/` (not in git). To put a new version online:
+
+```bash
+tools/portable/build_portable.sh web                      # in the game repository
+scripts/publish-web-game.sh <game>/dist/provincia/web      # here: uploads it, updates web-game.json
+git commit web-game.json && git push
+```
+
+One first visit transfers about 250 MB. Later visits use the browser's cache until the version changes.
+
 ## Download analytics
 
 Buttons hit `/api/download/[platform]` → count → 302 to [itch.io](https://cybersaemi.itch.io/provincia). UTMs from marketing links are stored in `sessionStorage` and attached as `?src=` (no cookie wall).
