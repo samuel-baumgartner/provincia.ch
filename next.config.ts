@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // The admin pages read project files, so Next.js would pack the whole game into their server
+  // functions, and Vercel refuses functions above 250 MB.
+  outputFileTracingExcludes: {
+    "/**": ["public/play/**/*"],
+  },
   // The browser version of the game (scripts/fetch-web-game.mjs puts it into public/play).
   async rewrites() {
     return [{ source: "/play", destination: "/play/index.html" }];
