@@ -1,6 +1,6 @@
 {
   "masterPublish": true,
-  "redditAutoPost": true,
+  "redditAutoPost": false,
   "xAutoPost": true,
   "discordAutoPost": true,
   "redditDryRun": false,
