@@ -106,6 +106,9 @@ export async function POST(request: Request) {
 
   if (report.platform.os === "Web" && !report.platform.os_version) {
     report.platform.os_version = describeBrowser(request.headers.get("user-agent") ?? "");
+    if (/\.itch\.(zone|io)$/.test(request.headers.get("origin") ?? "")) {
+      report.platform.os_version += " (itch.io)";
+    }
   }
 
   try {

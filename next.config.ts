@@ -24,7 +24,17 @@ const nextConfig: NextConfig = {
       { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
       { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
     ];
+    // The browser game also runs on itch.io and sends its reports and feedback from there.
+    const fromAnywhere = [
+      { key: "Access-Control-Allow-Origin", value: "*" },
+      { key: "Access-Control-Allow-Methods", value: "POST" },
+      { key: "Access-Control-Allow-Headers", value: "Content-Type" },
+      { key: "Access-Control-Max-Age", value: "86400" },
+      { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+    ];
     return [
+      { source: "/api/perf-report", headers: fromAnywhere },
+      { source: "/api/feedback", headers: fromAnywhere },
       { source: "/play", headers: isolated },
       { source: "/play/:path*", headers: isolated },
       {
