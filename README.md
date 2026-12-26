@@ -37,7 +37,6 @@ Prefer the **Marketing Command Center** at `/admin` (saves to the site's Redis; 
 - `DISCORD_AUTO_POST=0` — skip Discord
 - `REDDIT_DRY_RUN=1` / `SOCIAL_DRY_RUN=1` — log what would post
 - `MARKETING_CONTROLS_IGNORE=1` — ignore the controls JSON file
-- `CONTROLS_GITHUB_TOKEN` — optional; lets `/admin` dispatch/list GitHub Actions
 
 **Note:** If a GitHub Actions secret sets these to `0`, that secret wins over the JSON file on CI.
 

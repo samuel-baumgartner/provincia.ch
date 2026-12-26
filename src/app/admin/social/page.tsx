@@ -22,9 +22,6 @@ export default async function AdminSocialPage() {
   const summary = summarizePublishLedger(ledger);
   const canRunLocal =
     process.env.MARKETING_RUNNER === "enabled" || process.env.NODE_ENV === "development";
-  const canGh = Boolean(
-    process.env.CONTROLS_GITHUB_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim(),
-  );
   const lastPublish = summary.publishedSlugs[0]
     ? ledger?.social?.publishedSlugs?.[summary.publishedSlugs[0]]
     : null;
@@ -76,7 +73,7 @@ export default async function AdminSocialPage() {
         </div>
       </section>
 
-      <JobRunnerPanel canRunLocal={canRunLocal} canTriggerGithub={canGh} />
+      {canRunLocal ? <JobRunnerPanel /> : null}
 
       {!draft ? (
         <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 p-5 text-sm text-neutral-300">

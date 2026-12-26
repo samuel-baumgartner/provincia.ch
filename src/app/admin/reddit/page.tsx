@@ -22,9 +22,6 @@ export default async function AdminRedditPage() {
   const summary = summarizePublishLedger(ledger);
   const canRunLocal =
     process.env.MARKETING_RUNNER === "enabled" || process.env.NODE_ENV === "development";
-  const canGh = Boolean(
-    process.env.CONTROLS_GITHUB_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim(),
-  );
 
   return (
     <div className="space-y-6">
@@ -99,7 +96,7 @@ export default async function AdminRedditPage() {
         </ul>
       ) : null}
 
-      <JobRunnerPanel canRunLocal={canRunLocal} canTriggerGithub={canGh} />
+      {canRunLocal ? <JobRunnerPanel /> : null}
 
       <RedditScanPanel generatedAt={report.generatedAt} />
 

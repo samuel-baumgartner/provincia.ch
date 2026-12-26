@@ -2,35 +2,42 @@
 
 import { useEffect, useState } from "react";
 
-type Run = {
-  id: number;
-  name: string;
-  status: string;
-  conclusion: string | null;
-  url: string;
-  createdAt: string;
+const WORKFLOW = "samuel-baumgartner/provincia.ch/actions/workflows/marketing-publish.yml";
+const EVENT_LABELS: Record<string, string> = {
+  schedule: "Automatic run",
+  workflow_dispatch: "Started by hand",
 };
 
-export default function GithubRunsPanel() {
+type Run = {
+  id: number;
+  event: string;
+  status: string;
+  conclusion: string | null;
+  html_url: string;
+  created_at: string;
+};
+
+export default function AutoPublishPanel() {
   const [runs, setRuns] = useState<Run[]>([]);
-  const [note, setNote] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/admin/api/github/runs");
+        const res = await fetch(`https://api.github.com/repos/${WORKFLOW}/runs?per_page=5`);
         const json = await res.json();
         if (cancelled) return;
         if (!res.ok) {
-          setError(json.error || "Failed to load runs");
+          setError(`GitHub did not send the runs (${res.status})`);
           return;
         }
-        setRuns(json.runs ?? []);
-        setNote(json.note ?? null);
+        setRuns(json.workflow_runs ?? []);
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : "Failed");
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => {
@@ -40,20 +47,30 @@ export default function GithubRunsPanel() {
 
   return (
     <section className="rounded-xl border border-neutral-800 bg-neutral-900/50 p-4">
-      <h2 className="text-lg font-semibold">Recent GitHub Actions</h2>
-      {note ? <p className="mt-1 text-sm text-neutral-400">{note}</p> : null}
+      <h2 className="text-lg font-semibold">Automatic publishing</h2>
+      <p className="mt-1 text-sm text-neutral-400">
+        GitHub prepares and publishes the social posts twice a day.{" "}
+        <a
+          href={`https://github.com/${WORKFLOW}`}
+          target="_blank"
+          rel="noreferrer"
+          className="text-cyan-300 hover:underline"
+        >
+          Run it now on GitHub
+        </a>
+      </p>
       {error ? <p className="mt-2 text-sm text-red-300">{error}</p> : null}
-      {runs.length === 0 && !note && !error ? (
-        <p className="mt-2 text-sm text-neutral-500">No marketing runs found.</p>
+      {runs.length === 0 && !loading && !error ? (
+        <p className="mt-2 text-sm text-neutral-500">No runs yet.</p>
       ) : null}
       <ul className="mt-3 space-y-2">
         {runs.map((run) => (
           <li key={run.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <div>
-              <a href={run.url} target="_blank" rel="noreferrer" className="text-cyan-300 hover:underline">
-                {run.name}
+              <a href={run.html_url} target="_blank" rel="noreferrer" className="text-cyan-300 hover:underline">
+                {EVENT_LABELS[run.event] ?? run.event}
               </a>
-              <p className="text-xs text-neutral-500">{new Date(run.createdAt).toLocaleString()}</p>
+              <p className="text-xs text-neutral-500">{new Date(run.created_at).toLocaleString()}</p>
             </div>
             <span
               className={`rounded px-2 py-0.5 text-xs font-semibold ${

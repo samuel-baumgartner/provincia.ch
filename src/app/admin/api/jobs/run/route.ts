@@ -37,42 +37,6 @@ const LOCAL_SCRIPTS: Record<string, string> = {
   publish: "social:publish",
 };
 
-const GH_WORKFLOWS: Record<string, { workflow: string; inputs?: Record<string, string> }> = {
-  publish: { workflow: "marketing-publish.yml", inputs: { mode: "publish" } },
-  both: { workflow: "marketing-publish.yml", inputs: { mode: "both" } },
-};
-
-async function triggerGithub(job: string) {
-  const token = process.env.CONTROLS_GITHUB_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim();
-  if (!token) throw new Error("CONTROLS_GITHUB_TOKEN (or GITHUB_TOKEN) not set");
-
-  const repo =
-    process.env.GITHUB_REPOSITORY?.trim() ||
-    process.env.CONTROLS_GITHUB_REPO?.trim() ||
-    "samuel-baumgartner/provincia.ch";
-  const ref = process.env.CONTROLS_GITHUB_REF?.trim() || "main";
-  const cfg = GH_WORKFLOWS[job];
-  if (!cfg) throw new Error(`Unknown github job: ${job}`);
-
-  const url = `https://api.github.com/repos/${repo}/actions/workflows/${cfg.workflow}/dispatches`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ ref, inputs: cfg.inputs ?? {} }),
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`GitHub dispatch failed (${res.status}): ${text.slice(0, 300)}`);
-  }
-  return { ok: true, repo, workflow: cfg.workflow, ref };
-}
-
 export async function POST(req: Request) {
   if (!(await isAdminAuthed())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -80,39 +44,14 @@ export async function POST(req: Request) {
 
   const body = (await req.json().catch(() => ({}))) as {
     job?: string;
-    via?: "local" | "github";
   };
   const job = body.job ?? "";
-  const via = body.via ?? "local";
-
-  if (via === "github") {
-    if (job === "scan" || job === "engage") {
-      return NextResponse.json(
-        {
-          error:
-            job === "scan"
-              ? "Reddit scan is local only (marketing-scan.yml removed). Run: pnpm reddit:scan"
-              : "Reddit engage is local/VPS only. Run: pnpm reddit:engage",
-        },
-        { status: 400 },
-      );
-    }
-    try {
-      const result = await triggerGithub(job === "distribute" ? "publish" : job);
-      return NextResponse.json({ via: "github", ...result });
-    } catch (err) {
-      return NextResponse.json(
-        { error: err instanceof Error ? err.message : "GitHub trigger failed" },
-        { status: 500 },
-      );
-    }
-  }
 
   if (!canRunLocalJobs()) {
     return NextResponse.json(
       {
         error:
-          "Local jobs only with MARKETING_RUNNER=enabled or NODE_ENV=development. Use via: github, or run pnpm on your machine.",
+          "Local jobs only with MARKETING_RUNNER=enabled or NODE_ENV=development. Run pnpm on your machine.",
       },
       { status: 503 },
     );
@@ -151,7 +90,6 @@ export async function GET() {
   }
   return NextResponse.json({
     localJobs: Object.keys(LOCAL_SCRIPTS),
-    githubJobs: Object.keys(GH_WORKFLOWS),
     canRunLocal: canRunLocalJobs(),
     scriptsDir: path.resolve(process.cwd(), "scripts"),
   });

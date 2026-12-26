@@ -42,7 +42,6 @@ export type MarketingHealth = {
   controls: MarketingControls;
   secrets: Record<string, boolean>;
   canRunLocalJobs: boolean;
-  canTriggerGithub: boolean;
 };
 
 function present(name: string): boolean {
@@ -84,7 +83,6 @@ export async function getMarketingHealth(): Promise<MarketingHealth> {
     X_ACCESS_TOKEN: present("X_ACCESS_TOKEN"),
     X_ACCESS_SECRET: present("X_ACCESS_SECRET"),
     ADMIN_PASSWORD: present("ADMIN_PASSWORD"),
-    GITHUB_TOKEN: present("CONTROLS_GITHUB_TOKEN") || present("GITHUB_TOKEN"),
     UPSTASH_REDIS:
       (present("UPSTASH_REDIS_REST_URL") && present("UPSTASH_REDIS_REST_TOKEN")) ||
       (present("KV_REST_API_URL") && present("KV_REST_API_TOKEN")),
@@ -211,12 +209,6 @@ export async function getMarketingHealth(): Promise<MarketingHealth> {
       done: workflowExists("marketing-publish.yml"),
     },
     {
-      id: "gh-token",
-      label: "GitHub token for triggers (CONTROLS_GITHUB_TOKEN)",
-      done: secrets.GITHUB_TOKEN,
-      hint: "Optional — enables Run via GitHub from admin",
-    },
-    {
       id: "note-reddit",
       label: "Understand: Reddit engage is local/VPS (browser), not GHA",
       done: true,
@@ -319,9 +311,8 @@ export async function getMarketingHealth(): Promise<MarketingHealth> {
 
   // CI 20
   let ci = 0;
-  if (workflowExists("marketing-publish.yml")) ci += 8;
+  if (workflowExists("marketing-publish.yml")) ci += 14;
   if (secrets.OPENAI_API_KEY) ci += 6;
-  if (secrets.GITHUB_TOKEN) ci += 6;
   breakdown.push({
     id: "ci",
     label: "CI",
@@ -350,6 +341,5 @@ export async function getMarketingHealth(): Promise<MarketingHealth> {
     secrets,
     canRunLocalJobs:
       process.env.MARKETING_RUNNER === "enabled" || process.env.NODE_ENV === "development",
-    canTriggerGithub: secrets.GITHUB_TOKEN,
   };
 }

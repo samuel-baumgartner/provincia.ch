@@ -11,7 +11,7 @@ import { getDownloadStats } from "@/lib/download-stats";
 import { StatusBadge } from "./AdminShell";
 import MarketingControlsPanel from "./MarketingControlsPanel";
 import JobRunnerPanel from "./JobRunnerPanel";
-import GithubRunsPanel from "./GithubRunsPanel";
+import AutoPublishPanel from "./AutoPublishPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -188,13 +188,8 @@ export default async function AdminDashboard({ searchParams }: AdminPageProps) {
         haltReason={ledgerSummary.haltReason}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <JobRunnerPanel
-          canRunLocal={health.canRunLocalJobs}
-          canTriggerGithub={health.canTriggerGithub}
-        />
-        <GithubRunsPanel />
-      </div>
+      <AutoPublishPanel />
+      {health.canRunLocalJobs ? <JobRunnerPanel /> : null}
 
       <section>
         <h2 className="text-lg font-semibold">Channels</h2>

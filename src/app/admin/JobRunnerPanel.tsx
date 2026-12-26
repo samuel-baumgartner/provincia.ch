@@ -2,45 +2,36 @@
 
 import { useState, useTransition } from "react";
 
-type Job = "scan" | "engage" | "distribute" | "publish" | "both";
+type Job = "scan" | "engage" | "distribute" | "publish";
 
-type Props = {
-  canRunLocal: boolean;
-  canTriggerGithub: boolean;
-};
-
-const JOBS: { id: Job; label: string; local: boolean; github: boolean }[] = [
-  { id: "scan", label: "Reddit scan", local: true, github: false },
-  { id: "engage", label: "Reddit engage", local: true, github: false },
-  { id: "distribute", label: "DevTalk distribute", local: true, github: false },
-  { id: "publish", label: "Social publish", local: true, github: true },
-  { id: "both", label: "Publish (GH)", local: false, github: true },
+const JOBS: { id: Job; label: string }[] = [
+  { id: "scan", label: "Reddit scan" },
+  { id: "engage", label: "Reddit engage" },
+  { id: "distribute", label: "DevTalk distribute" },
+  { id: "publish", label: "Social publish" },
 ];
 
-export default function JobRunnerPanel({ canRunLocal, canTriggerGithub }: Props) {
+/** Starts the marketing scripts on this machine. Only shown where they can run (not on Vercel). */
+export default function JobRunnerPanel() {
   const [pending, startTransition] = useTransition();
   const [log, setLog] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  function run(job: Job, via: "local" | "github") {
+  function run(job: Job) {
     startTransition(async () => {
       setError(null);
       setLog(null);
       const res = await fetch("/admin/api/jobs/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ job, via }),
+        body: JSON.stringify({ job }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(json.error || "Job failed");
         return;
       }
-      setLog(
-        via === "github"
-          ? `Dispatched ${json.workflow} on ${json.repo} (${json.ref})`
-          : json.output || "OK",
-      );
+      setLog(json.output || "OK");
     });
   }
 
@@ -49,9 +40,7 @@ export default function JobRunnerPanel({ canRunLocal, canTriggerGithub }: Props)
       <div>
         <h2 className="text-lg font-semibold">Jobs</h2>
         <p className="mt-1 text-sm text-neutral-400">
-          Local runner: {canRunLocal ? "available" : "disabled"}. GitHub dispatch:{" "}
-          {canTriggerGithub ? "available" : "needs CONTROLS_GITHUB_TOKEN"}. Reddit engage needs a
-          browser profile on this machine.
+          Runs on this machine. Reddit engage needs a browser profile here.
         </p>
       </div>
       <ul className="space-y-2">
@@ -61,28 +50,14 @@ export default function JobRunnerPanel({ canRunLocal, canTriggerGithub }: Props)
             className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neutral-800 px-3 py-2 text-sm"
           >
             <span className="font-medium">{job.label}</span>
-            <div className="flex gap-2">
-              {job.local ? (
-                <button
-                  type="button"
-                  disabled={pending || !canRunLocal}
-                  onClick={() => run(job.id, "local")}
-                  className="rounded bg-neutral-800 px-2 py-1 text-xs font-semibold text-cyan-200 hover:bg-neutral-700 disabled:opacity-40"
-                >
-                  Run local
-                </button>
-              ) : null}
-              {job.github ? (
-                <button
-                  type="button"
-                  disabled={pending || !canTriggerGithub}
-                  onClick={() => run(job.id, "github")}
-                  className="rounded bg-neutral-800 px-2 py-1 text-xs font-semibold text-cyan-200 hover:bg-neutral-700 disabled:opacity-40"
-                >
-                  Run GitHub
-                </button>
-              ) : null}
-            </div>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => run(job.id)}
+              className="rounded bg-neutral-800 px-2 py-1 text-xs font-semibold text-cyan-200 hover:bg-neutral-700 disabled:opacity-40"
+            >
+              Run
+            </button>
           </li>
         ))}
       </ul>
