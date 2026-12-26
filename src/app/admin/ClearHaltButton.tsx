@@ -24,7 +24,6 @@ export default function ClearHaltButton() {
               setMsg(json.error || "Failed");
               return;
             }
-            setMsg("Cleared — reload page");
             window.location.reload();
           });
         }}

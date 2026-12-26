@@ -26,6 +26,7 @@
 
 # Reddit Playwright persistent profile (cookies / session)
 /data/reddit-browser-profile/
+/data/marketing-state.json
 
 # debug
 npm-debug.log*

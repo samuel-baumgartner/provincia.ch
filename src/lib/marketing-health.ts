@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { getMarketingControlsSync, type MarketingControls } from "./marketing-controls";
+import { getMarketingControls, type MarketingControls } from "./marketing-controls";
 import { getPublishLedger, summarizePublishLedger } from "./publish-ledger";
 import { getRedditReport } from "./reddit-report";
 import { getLatestSocialDraft } from "./social-drafts";
@@ -66,7 +66,7 @@ function pct(done: number, total: number): number {
 }
 
 export async function getMarketingHealth(): Promise<MarketingHealth> {
-  const controls = getMarketingControlsSync();
+  const controls = await getMarketingControls();
   const [ledger, redditReport, socialDraft] = await Promise.all([
     getPublishLedger(),
     getRedditReport(),

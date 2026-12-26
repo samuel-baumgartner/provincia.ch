@@ -1,6 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import {
+  readMarketingState,
+  readMarketingStateOrEmpty,
+  updateMarketingState,
+  type MarketingState,
+} from "./marketing-state";
 
 const CONTROLS_PATH = path.resolve(process.cwd(), "reports/marketing-controls.json");
 
@@ -68,31 +73,43 @@ export function defaultMarketingControls(): MarketingControls {
   };
 }
 
-export function getMarketingControlsSync(): MarketingControls {
+function withDefaults(raw: Partial<MarketingControls>): MarketingControls {
+  const base = defaultMarketingControls();
+  return {
+    ...base,
+    ...raw,
+    itch: { ...base.itch, ...(raw.itch ?? {}) },
+    reddit: { ...base.reddit, ...(raw.reddit ?? {}) },
+  };
+}
+
+function controlsFromFile(): MarketingControls {
   const base = defaultMarketingControls();
   if (!existsSync(CONTROLS_PATH)) return base;
   try {
     const raw = JSON.parse(readFileSync(CONTROLS_PATH, "utf8")) as Partial<MarketingControls>;
-    return {
-      ...base,
-      ...raw,
-      itch: { ...base.itch, ...(raw.itch ?? {}) },
-      reddit: { ...base.reddit, ...(raw.reddit ?? {}) },
-    };
+    return withDefaults(raw);
   } catch {
     return base;
   }
 }
 
+/** The newer of the admin's saved controls and the file in the repo. */
+function mergeState(state: MarketingState): MarketingControls {
+  const file = controlsFromFile();
+  const saved = state.controls;
+  return saved && (saved.updatedAt ?? "") >= (file.updatedAt ?? "") ? withDefaults(saved) : file;
+}
+
 export async function getMarketingControls(): Promise<MarketingControls> {
-  return getMarketingControlsSync();
+  return mergeState(await readMarketingStateOrEmpty());
 }
 
 export async function saveMarketingControls(
   partial: Partial<MarketingControls>,
   updatedBy = "admin",
 ): Promise<MarketingControls> {
-  const current = getMarketingControlsSync();
+  const current = mergeState(await readMarketingState());
   const next: MarketingControls = {
     ...current,
     ...partial,
@@ -101,8 +118,7 @@ export async function saveMarketingControls(
     updatedAt: new Date().toISOString(),
     updatedBy,
   };
-  await mkdir(path.dirname(CONTROLS_PATH), { recursive: true });
-  await writeFile(CONTROLS_PATH, `${JSON.stringify(next, null, 2)}\n`, "utf8");
+  await updateMarketingState({ controls: next });
   return next;
 }
 

@@ -30,33 +30,41 @@ const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
 
 export default function MarketingControlsPanel({ initial, softHalted, haltReason }: Props) {
   const [controls, setControls] = useState(initial);
+  const [halted, setHalted] = useState(Boolean(softHalted));
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  function save(next: MarketingControls, extra?: { clearHalt?: boolean }) {
+  function send(body: { controls?: MarketingControls; clearHalt?: boolean }) {
+    const previous = controls;
     startTransition(async () => {
       setError(null);
       setMessage(null);
       const res = await fetch("/admin/api/controls", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ controls: next, clearHalt: extra?.clearHalt }),
+        body: JSON.stringify(body),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
+        setControls(previous);
         setError(json.error || "Save failed");
         return;
       }
+      if (body.clearHalt) {
+        setHalted(false);
+        setMessage("Soft halt cleared.");
+        return;
+      }
       setControls(json.controls);
-      setMessage(extra?.clearHalt ? "Soft halt cleared. Controls saved." : "Controls saved.");
+      setMessage("Controls saved.");
     });
   }
 
   function toggle(key: ToggleKey) {
     const next = { ...controls, [key]: !controls[key] };
     setControls(next);
-    save(next);
+    send({ controls: next });
   }
 
   function saveRedditTweaks(form: FormData) {
@@ -83,7 +91,7 @@ export default function MarketingControlsPanel({ initial, softHalted, haltReason
     };
     const next = { ...controls, reddit };
     setControls(next);
-    save(next);
+    send({ controls: next });
   }
 
   return (
@@ -92,21 +100,20 @@ export default function MarketingControlsPanel({ initial, softHalted, haltReason
         <div>
           <h2 className="text-lg font-semibold">Kill switches</h2>
           <p className="mt-1 text-sm text-neutral-400">
-            Writes <code className="text-cyan-200">reports/marketing-controls.json</code>. Scripts
-            read this when env is unset.
+            Saved right away. Scripts read this when env is unset.
           </p>
         </div>
         {pending ? <span className="text-xs text-neutral-500">Saving…</span> : null}
       </div>
 
-      {softHalted ? (
+      {halted ? (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100">
           <p className="font-semibold">Soft halt — promo blocked, helpful OK</p>
           <p className="mt-1 text-amber-100/80">{haltReason}</p>
           <button
             type="button"
             disabled={pending}
-            onClick={() => save(controls, { clearHalt: true })}
+            onClick={() => send({ clearHalt: true })}
             className="mt-2 rounded-lg bg-amber-300 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-amber-200"
           >
             Clear soft halt

@@ -5,24 +5,11 @@ import {
   saveMarketingControls,
   type MarketingControls,
 } from "@/lib/marketing-controls";
-import { getPublishLedger, summarizePublishLedger } from "@/lib/publish-ledger";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import path from "node:path";
-
-const LEDGER_PATH = path.resolve(process.cwd(), "reports/publish-ledger.json");
-
-async function clearHaltOnDisk() {
-  try {
-    const raw = JSON.parse(await readFile(LEDGER_PATH, "utf8"));
-    raw.reddit = { ...(raw.reddit ?? {}), halted: false, haltReason: null };
-    raw.updatedAt = new Date().toISOString();
-    await mkdir(path.dirname(LEDGER_PATH), { recursive: true });
-    await writeFile(LEDGER_PATH, `${JSON.stringify(raw, null, 2)}\n`, "utf8");
-    return raw;
-  } catch {
-    return null;
-  }
-}
+import {
+  clearRedditHalt,
+  getPublishLedger,
+  summarizePublishLedger,
+} from "@/lib/publish-ledger";
 
 export async function GET() {
   if (!(await isAdminAuthed())) {
@@ -45,19 +32,19 @@ export async function POST(req: Request) {
     clearHalt?: boolean;
   };
 
-  if (body.clearHalt) {
-    await clearHaltOnDisk();
+  try {
+    if (body.clearHalt) await clearRedditHalt();
+    const controls = body.controls
+      ? await saveMarketingControls(body.controls, "admin")
+      : await getMarketingControls();
+    const ledger = await getPublishLedger();
+    return NextResponse.json({
+      ok: true,
+      controls,
+      ledgerSummary: summarizePublishLedger(ledger),
+    });
+  } catch (err) {
+    const error = `Not saved: ${err instanceof Error ? err.message : String(err)}`;
+    return NextResponse.json({ error }, { status: 500 });
   }
-
-  let controls = await getMarketingControls();
-  if (body.controls) {
-    controls = await saveMarketingControls(body.controls, "admin");
-  }
-
-  const ledger = await getPublishLedger();
-  return NextResponse.json({
-    ok: true,
-    controls,
-    ledgerSummary: summarizePublishLedger(ledger),
-  });
 }

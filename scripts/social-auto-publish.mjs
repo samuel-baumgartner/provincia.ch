@@ -9,7 +9,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadProjectEnv, envFlag } from "./lib/env.mjs";
-import { loadControlsSync, applyControlsToEnv } from "./lib/marketing-controls.mjs";
+import { fetchAdminState, loadControlsSync, applyControlsToEnv } from "./lib/marketing-controls.mjs";
 import {
   loadLedgerSync,
   saveLedger,
@@ -27,6 +27,7 @@ import {
 import { evaluateRedditAction, accountReady, SELF_POST_SUBREDDITS } from "./lib/reddit-safety.mjs";
 
 loadProjectEnv();
+await fetchAdminState();
 applyControlsToEnv(loadControlsSync());
 
 const DRAFTS_DIR = path.resolve(process.cwd(), "reports/social-drafts");

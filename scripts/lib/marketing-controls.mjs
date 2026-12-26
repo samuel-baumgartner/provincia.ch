@@ -1,6 +1,7 @@
 /**
  * Shared marketing control switches (admin UI + CI scripts).
- * File: reports/marketing-controls.json
+ * Saved by the admin page, read from the site (/api/marketing-state).
+ * reports/marketing-controls.json counts when its updatedAt is newer.
  * Env still wins when MARKETING_CONTROLS_IGNORE=1.
  */
 
@@ -43,7 +44,35 @@ export function defaultControls() {
   };
 }
 
+let adminState = null;
+
+/** Fetch what the admin page saved. Call once before loadControlsSync. */
+export async function fetchAdminState() {
+  if (process.env.MARKETING_CONTROLS_IGNORE === "1") return;
+  const site = process.env.GAME_URL?.replace(/\/$/, "") || "https://provincia.ch";
+  try {
+    const res = await fetch(`${site}/api/marketing-state`, { signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    adminState = await res.json();
+  } catch (err) {
+    console.warn(`[warn] Admin switches unreachable (${err.message}); master publish counts as off.`);
+    adminState = { unreachable: true };
+  }
+}
+
+/** True when the admin cleared exactly this halt. */
+export function haltClearedByAdmin(reason) {
+  return Boolean(reason) && adminState?.haltCleared === reason;
+}
+
 export function loadControlsSync() {
+  const file = loadControlsFile();
+  if (adminState?.unreachable) return { ...file, masterPublish: false };
+  const saved = adminState?.controls;
+  return saved && (saved.updatedAt ?? "") >= (file.updatedAt ?? "") ? saved : file;
+}
+
+function loadControlsFile() {
   if (process.env.MARKETING_CONTROLS_IGNORE === "1") {
     return defaultControls();
   }

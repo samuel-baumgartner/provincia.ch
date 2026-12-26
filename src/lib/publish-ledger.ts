@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { readMarketingStateOrEmpty, updateMarketingState } from "./marketing-state";
 
 const LEDGER_PATH = path.resolve(process.cwd(), "reports/publish-ledger.json");
 
@@ -28,10 +29,24 @@ export type PublishLedger = {
 export async function getPublishLedger(): Promise<PublishLedger | null> {
   try {
     const raw = await readFile(LEDGER_PATH, "utf8");
-    return JSON.parse(raw) as PublishLedger;
+    const ledger = JSON.parse(raw) as PublishLedger;
+    if (ledger.reddit?.halted) {
+      const { haltCleared } = await readMarketingStateOrEmpty();
+      if (haltCleared && haltCleared === ledger.reddit.haltReason) {
+        ledger.reddit.halted = false;
+        ledger.reddit.haltReason = null;
+      }
+    }
+    return ledger;
   } catch {
     return null;
   }
+}
+
+export async function clearRedditHalt(): Promise<void> {
+  const ledger = await getPublishLedger();
+  if (!ledger?.reddit?.halted || !ledger.reddit.haltReason) return;
+  await updateMarketingState({ haltCleared: ledger.reddit.haltReason });
 }
 
 export function summarizePublishLedger(ledger: PublishLedger | null) {

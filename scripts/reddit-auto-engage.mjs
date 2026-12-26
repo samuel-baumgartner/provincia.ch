@@ -7,7 +7,12 @@
  */
 
 import { loadProjectEnv, envFlag, sleep, randomInt } from "./lib/env.mjs";
-import { loadControlsSync, applyControlsToEnv } from "./lib/marketing-controls.mjs";
+import {
+  fetchAdminState,
+  haltClearedByAdmin,
+  loadControlsSync,
+  applyControlsToEnv,
+} from "./lib/marketing-controls.mjs";
 import {
   loadLedgerSync,
   saveLedger,
@@ -40,6 +45,7 @@ import { parseRedditReport } from "./lib/parse-reddit-report.mjs";
 import { postDiscordWebhook } from "./lib/discord-client.mjs";
 
 loadProjectEnv();
+await fetchAdminState();
 applyControlsToEnv(loadControlsSync());
 
 const DRY_RUN = envFlag("REDDIT_DRY_RUN", false);
@@ -131,6 +137,9 @@ async function main() {
 
   const config = getSafetyConfig();
   let ledger = loadLedgerSync();
+  if (ledger.reddit?.halted && haltClearedByAdmin(ledger.reddit.haltReason)) {
+    ledger = clearRedditHalt(ledger);
+  }
 
   const day = ensureRedditDayPlan(ledger, config.dayRunProbability);
   ledger = day.ledger;

@@ -29,7 +29,7 @@ Reddit scan is **manual**: `pnpm reddit:scan` (no scheduled workflow).
 
 ### Kill switches
 
-Prefer the **Marketing Command Center** at `/admin` (writes `reports/marketing-controls.json`). Env vars still work and override when set:
+Prefer the **Marketing Command Center** at `/admin` (saves to the site's Redis; scripts read it from `/api/marketing-state`. `reports/marketing-controls.json` holds the defaults and wins only when its `updatedAt` is newer). Env vars still work and override when set:
 
 - `MARKETING_AUTO_PUBLISH=0` — no engage/publish
 - `REDDIT_AUTO_POST=0` — drafts only for Reddit
