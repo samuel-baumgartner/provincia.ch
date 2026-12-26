@@ -21,7 +21,7 @@ type ToggleKey = keyof Pick<
 
 const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
   { key: "masterPublish", label: "Master publish", hint: "Must be on for engage + social publish" },
-  { key: "redditAutoPost", label: "Reddit auto-post", hint: "Comments via browser session" },
+  { key: "redditAutoPost", label: "Reddit auto-post", hint: "Only when pnpm reddit:engage runs on your computer" },
   { key: "xAutoPost", label: "X auto-post", hint: "Needs X API keys" },
   { key: "discordAutoPost", label: "Discord auto-post", hint: "Needs webhook URL" },
   { key: "redditDryRun", label: "Reddit dry-run", hint: "Log only — no comments" },
@@ -100,7 +100,7 @@ export default function MarketingControlsPanel({ initial, softHalted, haltReason
         <div>
           <h2 className="text-lg font-semibold">Kill switches</h2>
           <p className="mt-1 text-sm text-neutral-400">
-            Saved right away. Scripts read this when env is unset.
+            Saved right away. The next publish run follows them.
           </p>
         </div>
         {pending ? <span className="text-xs text-neutral-500">Saving…</span> : null}

@@ -36,17 +36,14 @@ jobs:
 
       - name: Distribute + social publish
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'publish' || inputs.mode == 'both' }}
+        # On/off switches come from provincia.ch/admin. Do not set them here: env wins over the site.
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          MARKETING_AUTO_PUBLISH: ${{ secrets.MARKETING_AUTO_PUBLISH }}
-          DISCORD_AUTO_POST: ${{ secrets.DISCORD_AUTO_POST }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          X_AUTO_POST: ${{ secrets.X_AUTO_POST }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          REDDIT_AUTO_POST: ${{ secrets.REDDIT_AUTO_POST }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}

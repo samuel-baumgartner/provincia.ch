@@ -38,7 +38,7 @@ Prefer the **Marketing Command Center** at `/admin` (saves to the site's Redis; 
 - `REDDIT_DRY_RUN=1` / `SOCIAL_DRY_RUN=1` — log what would post
 - `MARKETING_CONTROLS_IGNORE=1` — ignore the controls JSON file
 
-**Note:** If a GitHub Actions secret sets these to `0`, that secret wins over the JSON file on CI.
+**Note:** The GitHub workflow sets none of the on/off switches, so `/admin` decides there.
 
 Admin also has `/admin/setup` checklists and `/admin/itch` DevTalk → itch BBCode copy.
 
