@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { isDevTalkReleased, readDevTalkReleaseDates } from "../../scripts/lib/devtalk-schedule.mjs";
 
 const DEV_TALKS_DIR = path.join(process.cwd(), "content", "devtalks");
 
@@ -10,6 +11,8 @@ export type DevTalkAdminItem = {
   date: string;
   isDraft: boolean;
   isPublished: boolean;
+  /** Day the weekly cadence lets this post go live (null for drafts). */
+  releaseDate: string | null;
   path: string;
   publicUrl: string | null;
   coverImage: string | null;
@@ -18,6 +21,7 @@ export type DevTalkAdminItem = {
 
 export function getDevTalkAdminItems(): DevTalkAdminItem[] {
   if (!fs.existsSync(DEV_TALKS_DIR)) return [];
+  const releaseDates = readDevTalkReleaseDates(DEV_TALKS_DIR);
 
   return fs
     .readdirSync(DEV_TALKS_DIR)
@@ -34,7 +38,7 @@ export function getDevTalkAdminItems(): DevTalkAdminItem[] {
         coverImage?: string;
       };
       const isDraft = data.draft === true;
-      const isPublished = !isDraft;
+      const isPublished = !isDraft && isDevTalkReleased(slug, releaseDates);
       const coverImage =
         typeof data.coverImage === "string" && data.coverImage.trim()
           ? data.coverImage.trim()
@@ -49,6 +53,7 @@ export function getDevTalkAdminItems(): DevTalkAdminItem[] {
         date: data.date ?? "unknown",
         isDraft,
         isPublished,
+        releaseDate: releaseDates.get(slug) ?? null,
         path: `content/devtalks/${filename}`,
         publicUrl: isPublished ? `/devtalk/${slug}` : null,
         coverImage,

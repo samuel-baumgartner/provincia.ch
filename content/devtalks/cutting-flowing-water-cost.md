@@ -1,44 +1,37 @@
 ---
 title: "Cutting Flowing Water Cost"
-excerpt: "Drying one cell no longer rescans the whole map. A flowing 64×64 lake drops from about 20 ms to about 12 ms script time — same depths."
+excerpt: "Drying water cells update only their local chunks instead of rescanning the full 200x200 map, terrain edits wake nearby flow cleanly, and idle cameras skip world LOD work."
 date: "2026-10-14"
 author: "Provincia Dev Team"
 tags:
   - water
   - performance
-  - systems
+  - terrain
 coverImage: "/devtalks/cutting-flowing-water-cost/cover.png"
 ---
 
-Flowing lakes were still expensive for a boring reason. The native CA kernel finishes in about half a millisecond. GDScript around it was the bill: when one wet cell dried, the next ensure rescanned all forty thousand cells — twice per step. Depths were fine; the frame hitch was not.
+Large ponds and flowing rivers used to cause noticeable script spikes even when only a few cells at the water's edge were changing. The bottleneck was not the core flow math itself; it was bookkeeping around the grid. Whenever a single wet cell dried up, the next update rescanned all 40,000 map cells to rebuild active water chunk presence.
 
-![Far pond — the kind of wet footprint that used to pay a full-map presence rebuild](/devtalks/cutting-flowing-water-cost/cover.png)
+![Pond on terraced terrain where edge cells frequently wet and dry](/devtalks/cutting-flowing-water-cost/cover.png)
 
-## Local presence, same rule
+## Local chunk presence instead of full-map scans
 
-Clearing a wet-list cell now refreshes only that chunk and its cardinal neighbors. The presence rule is unchanged: a chunk stays active when it has water, an emitter, or sits in the one-cell halo of either. Region indices rebuild only when a presence bit actually flips. On the flowing-lake bench, full-grid presence rebuilds drop to setup only — not once per step.
+When a wet cell dries, the simulator now recomputes active presence only for that 16x16 chunk and its four cardinal neighbors (`_refresh_presence_around_cell`). The underlying rule stays identical: a chunk stays active if it holds water, contains an active emitter, or borders a chunk that does. Region indices rebuild only when a chunk's presence bit actually flips.
 
-## Fewer copies on the hot path
+On flowing lakes and rivers, full-grid presence rebuilds drop back to initial setup instead of firing during ordinary movement. Terrain edits follow the same local mindset: digging a trench or raising a dirt lip patches nearby water topology and wakes local flow so water immediately responds to earthworks without stalling the frame.
 
-Presence rebuilds and region index builds no longer grow arrays with per-cell `_sim.get(...).append`. Chunk lists and cell indices are sized once, filled locally, then written back. Quiet/border passes bind depth, solid, and terrain once for the pass instead of re-fetching ~160 KB grids inside every probe. Idle world LOD also skips classification when the camera has not moved and nothing is queued.
+![Flowing water channel cutting across terraced ground](/devtalks/cutting-flowing-water-cost/channel.png)
 
-![Channel far — ditches and lakes keep the same depths; the script walk is lighter](/devtalks/cutting-flowing-water-cost/channel.png)
+## Lighter hot-path work and idle world LOD
 
-## What the numbers say
+Chunk lists and active cell index tables are now pre-sized and filled locally rather than growing dynamically per cell. Quiet-chunk and border checks bind grid references once per pass instead of repeatedly fetching full-map buffers inside inner loops. Combined with our Rust water simulation and meshing extensions (`water_sim_rs` and `water_mesh_rs`), large water footprints keep the exact same fill and overflow behavior while using far less frame time.
 
-Harness: headless `bench_flowing_step`, resident native on, depth hash unchanged.
+We also tightened the world LOD controller. When the camera has not moved and no chunk updates are pending, the LOD system skips per-chunk and per-tree reclassification until you pan or zoom again.
 
-| Scenario | Before this ship | After local presence |
-|---|---|---|
-| Narrow trench (~105 active) | ~1.05 ms | **~0.77 ms** |
-| 64×64 flowing lake (~3900 active) | ~20.5 ms | **~11.8 ms** |
+![Terrace pool keeping consistent depth and overflow rules](/devtalks/cutting-flowing-water-cost/lake.png)
 
-That is roughly half the script cost on a big wet set, not a 100× cut. Remaining time is still GDScript walking the live wet set for motion samples, quiet-chunk metering, and the depth push. The water looks and fills the same.
+## What to notice in a build
 
-![Terrace pool mid — overflow and fill behavior unchanged](/devtalks/cutting-flowing-water-cost/lake.png)
-
-## What to feel in a build
-
-- Fill a large pond or lake and leave sim running — flowing steps should hitch less than before.
-- Dig or drain edges so cells dry while neighbors stay wet — water should keep moving without a full-map stutter.
-- Orbit a steady camera over wet ground — LOD classification should stay quiet until you move again.
+- Fill a broad pond or let a river flow across terraces: water movement should feel steadier as edges wet and dry.
+- Dig a channel off a pond or raise a bank beside a stream: water should follow the new cut or stop at the raised wall on the next flow step.
+- Leave the camera still over a populated valley: LOD classification stays idle until you move the view.

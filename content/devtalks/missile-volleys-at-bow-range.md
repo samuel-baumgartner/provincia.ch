@@ -1,46 +1,46 @@
 ---
-title: "Missile Volleys at Bow Range"
-excerpt: "Hunters finally hold the standoff, shoot wood-and-iron arrows, and stop marching into melee after the first volley."
+title: "Missile Volleys and Seamless Music"
+excerpt: "Archers hold bow range with deterministic line-of-fire rules, barbarian hunters wear modular bow gear, winter terrain gets snowy dry fields, and music beds crossfade cleanly."
 date: "2026-08-12"
 author: "Provincia Dev Team"
 tags:
   - combat
   - missiles
-  - art
+  - audio
+  - polish
 coverImage: "/devtalks/missile-volleys-at-bow-range/cover.png"
 ---
 
-Since the locales / placement ship, the fight on the city apron stopped being melee-only cosplay. Missile troops are a real system now: range, occlusion, and a standoff that sticks.
+Ranged units on the settlement apron now behave like archers instead of infantry who fire once and charge. Alongside ranged combat and winter terrain styling, this week's pass also removes audible seams from colony music and fixes several Jobs and placement rough edges.
 
-![Barbarian hunters volley toward Roman lines on the settlement apron](/devtalks/missile-volleys-at-bow-range/cover.png)
+![Barbarian hunters firing a volley toward Roman lines](/devtalks/missile-volleys-at-bow-range/cover.png)
 
-## Hold the line — do not charge it
+## Holding standoff at bow range
 
-Early missile AI treated “in contact” the same way melee did. At bow standoff (~11–14 m) that flipped `melee_contact`, Individual Charge kicked in, and archers jogged into hand-to-hand after one volley.
+Previously, missile squads shared melee contact logic. Once they reached bow distance, close-quarters charge behavior triggered and archers jogged straight into swords after their first shot.
 
-Missile squads now skip melee-contact AI. They always march to a **ranged standoff** goal (`CombatMissile.attack_standoff_for`), never take angled assault shortcuts, and wait until living archers are on their formation slots before the volley goes out.
+Missile squads now skip melee-contact charging and hold a dedicated ranged standoff (14 m default bow range). They march cleanly to their firing line, wait until living archers settle on their formation slots, and hold position while targets shift within bow range.
 
-## Shots that can miss for a reason
+## Deterministic shots and corridor blocking
 
-`CombatMissile` is deterministic — no dice. A clear shot uses normal damage plus a rear-sector bonus; a shot with bodies in the corridor **misses**. Same-squad rear ranks do not block each other, so a deep formation can still rain arrows. Other units in the half-width corridor do.
+Combat in Provincia stays fully deterministic, with no dice rolls. Clear shots apply standard damage plus a rear-sector bonus when hitting from behind. If another unit stands in the firing corridor, the shot is blocked. Rear ranks inside the same missile squad do not block their own front rank, so deep archer formations can still fire full volleys while friendly or enemy infantry in front shield targets behind them.
 
-Arrows are no longer debug candy. Shafts scale to soldier-arm length (~0.34 m), slender wood body, small iron tip, modest fletching via vertex colors so MultiMesh stays readable without cartoon stake silhouettes.
+![Close view of wood-and-iron arrows in flight](/devtalks/missile-volleys-at-bow-range/volley-close.png)
 
-![Close over-the-shoulder volley — wood shafts mid-flight](/devtalks/missile-volleys-at-bow-range/volley-close.png)
+Arrows render as slender 0.34 m wooden shafts with small iron tips and subtle fletching so volleys read clearly without looking like thick debug lines. Barbarian hunters also use a modular leather and bow loadout rather than reusing the shield-bearing infantry mesh.
 
-## Hunters look like hunters
+![Wide view of a ranged clash on the settlement apron](/devtalks/missile-volleys-at-bow-range/apron-overview.png)
 
-Attacker `Low.glb` is a single mesh with shields baked in. Missile barbarians were skipping gear equip entirely, so OTS volley cams read as a teardrop shield wall. They now pull a modular leather + bow loadout so the rear rank reads as hunters, not another infantry blob.
+## Winter ground and seamless music loops
 
-![Wide apron view — fight staged south of housing footprints](/devtalks/missile-volleys-at-bow-range/apron-overview.png)
+Seasonal terrain palettes now give winter moist olive riverbanks paired with snow-dusted dry fields, making winter visually distinct across the same terrace grid.
 
-## Also landed: winter banks
+On the audio side, day, night, title, and combat music tracks no longer hard-loop at the end of the file. Instead, `AudioDirector` overlaps the tail of each track into a fresh copy on a spare player using a 6-second equal-power crossfade, keeping loudness steady through the join. Switching between day, night, and combat keeps its own mode crossfade.
 
-Season look locked winter to olive-B moist banks with snowy dry fields — softer moisture fade, powder mottling, and a dry albedo that stays white under overcast fill. Same terrace grid; different year-round read.
+![Golden-hour settlement under the colony music bed](/devtalks/missile-volleys-at-bow-range/golden-hour.png)
 
-## What to look for in a build
+## Jobs and placement polish
 
-- Spawn hunters opposite a Roman wall and watch them **stop** at bow range.
-- Freeze a volley mid-flight — shafts should read wood/iron, not neon debug sticks.
-- Rear ranks should still fire while front ranks hold the corridor.
-
+- Dragging a row in the Jobs panel into the empty space below the last entry now commits cleanly, and pressing Escape cancels the drag.
+- Workshop ghosts give specific placement messages (*Place in water* or *Raise path 1 above workshop*) when water-wheel rules are not met.
+- Build dock tabs stay populated across frame reloads, and leaving a category clears lingering tooltips.

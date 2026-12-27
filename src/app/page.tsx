@@ -17,6 +17,9 @@ import {
 } from "@/lib/game-content";
 import { getAllDevTalkMeta } from "@/lib/devtalks";
 
+// Weekly-queued devtalks go live on their release day without a redeploy.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Provincia | Roman Colony Builder",
   description: gamePitch,

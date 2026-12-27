@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { isDevTalkReleased, readDevTalkReleaseDates } from "../../scripts/lib/devtalk-schedule.mjs";
 
 const SITE = process.env.GAME_URL?.replace(/\/$/, "") ?? "https://provincia.ch";
 const DEV_TALKS_DIR = path.join(process.cwd(), "content", "devtalks");
@@ -138,6 +139,8 @@ function collectMdImagePaths(markdown: string): string[] {
 export function getDevTalkItchBbcode(slug: string): ItchDevlogPayload | null {
   const fullPath = path.join(DEV_TALKS_DIR, `${slug}.md`);
   if (!fs.existsSync(fullPath)) return null;
+  // Queued or draft posts are not live on provincia.ch yet, so itch must not get them either.
+  if (!isDevTalkReleased(slug, readDevTalkReleaseDates(DEV_TALKS_DIR))) return null;
   const raw = fs.readFileSync(fullPath, "utf8");
   const parsed = matter(raw);
   const data = parsed.data as {

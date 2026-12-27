@@ -1,44 +1,39 @@
 ---
-title: "Winter Reserve on the Colony Desk"
-excerpt: "A frost notice tracks food against the winter horizon, farmhouses pause with a spring countdown, and autumn farms can sow emergency turnips before the freeze."
+title: "Winter Reserves and the Raid Calendar"
+excerpt: "A collapsible frost notice tracks food reserves before winter, farms pause cleanly with an autumn turnip window, and one campaign calendar now targets your strongest province or curia."
 date: "2026-12-01"
 author: "Provincia Dev Team"
 tags:
   - winter
+  - raids
   - farming
-  - ui
+  - campaign
 coverImage: "/devtalks/winter-reserve-on-the-desk/cover.png"
 ---
 
-Seasons already turned the calendar. This ship makes winter a plan you can read: a collapsible frost notice, a food reserve against the remaining cold days, and farm / forest rules that match the freeze instead of a silent production stall.
+Winter and raids used to punish players with quiet timers and unclear targets. This update puts winter food planning directly on the HUD and replaces separate per-province counterattack clocks with a single campaign raid calendar.
 
-![Winter details open — reserve covered, farms paused with spring in two days](/devtalks/winter-reserve-on-the-desk/cover.png)
+![Winter details open showing reserve covered and farmhouses paused until spring](/devtalks/winter-reserve-on-the-desk/cover.png)
 
-## Count the reserve before frost
+## Planning winter reserves ahead of frost
 
-Eleven days out, a winter badge parks under the top bar. Open it and the card shows **stored / suggested food** for the lead-in, the winter stretch, and a short spring buffer — one ration per person per day, plus any missed meals already owed. Shortfalls light in gold; topping up the stockpile refreshes the card without advancing the clock.
+Eleven days before winter begins, a collapsible frost notice appears under the top bar. Opening it shows `stored / suggested food` covering winter plus a two-day spring buffer and any missed rations already owed. Shortfalls highlight in gold and update live as your pantry fills.
 
-![Autumn shortfall card — stock 70 more food before frost](/devtalks/winter-reserve-on-the-desk/shortfall.png)
+![Autumn winter-planning notice highlighting a food shortfall before frost](/devtalks/winter-reserve-on-the-desk/shortfall.png)
 
-## Farms pause; forests still cut
-
-During winter the Farmhouse inspector says **Paused for winter** with a spring resume countdown. Standing crops keep; planting and harvest wait. Foresters can still fell mature trees; saplings wait for spring. Collapse the notice to a slim badge — spring countdown and food ratio stay readable — and Escape or the × closes details without eating the pause key.
+When frost arrives, staffed farmhouses display **Paused for winter** with a countdown to spring; standing crops survive the freeze while planting and harvesting wait. Foresters can still fell mature trees through winter, while new saplings wait for spring. In autumn, farms also get an emergency turnip sowing window for a fast crop before the freeze. Collapsing the notice shrinks it to a compact badge that keeps the spring countdown and food ratio visible without blocking the screen.
 
 ![Collapsed winter badge over paused farmhouses](/devtalks/winter-reserve-on-the-desk/badge.png)
 
-## Autumn turnips before the freeze
+## One raid calendar for the whole campaign
 
-Late autumn farms get an emergency turnip window: sow moist empty plots for a one-day crop while regular sowing is closed. The winter card spells the remaining sow days and the farm panel mirrors the same seasonal line, so the desk and the field agree.
+Home raids and frontier counterattacks used to run on separate clocks, with every conquered province arming its own 600-second countdown. Those per-province timers are gone. One campaign calendar now drives every wave:
 
-## Also landed with this ship
+- Raids open on colony day 8 and recur every 6 days, with a 2-day warning.
+- If you hold conquered provinces, the wave targets your **strongest** owned province, ranked by that territory's original garrison size.
+- If you hold no provinces, raiders march on the town hall (curia).
+- If raiders take a province, the next scheduled raid is delayed by **6 extra days**, giving you a full extra interval to rebuild your garrison and reclaim the ground.
 
-- Loose infantry keep nearby slots when turning to reattack instead of scattering the line.
-- Frontier cloud billows stay visible while orbiting the conquest map.
-- Combat distant/medium animation batching and KayKit melee clips cut battle hitching.
-- Work-dispatch, raid, save-menu, and tutorial release fixes from the stable playtest pass.
+![Raiders staging on the settlement apron while the calendar warning runs](/devtalks/winter-reserve-on-the-desk/raid-staging.png)
 
-## What to feel in a build
-
-- Hit late autumn with a thin pantry — the notice should demand a concrete food shortfall, then flip to **Planning reserve covered** when stock rises.
-- Enter winter with a staffed farmhouse — production should pause with a spring countdown, not a blank stall.
-- Collapse the card to the badge, reopen it from the badge or a building winter action, and confirm Space still pauses the sim.
+The same pass adds **Building / Construction** tabs inside inspectors during upgrades so you can track incoming deliveries, and replaces vague waiting messages with clearer **Missing production inputs** chips.

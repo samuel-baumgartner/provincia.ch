@@ -1,52 +1,42 @@
 ---
-title: "When the Colony Talks Back"
-excerpt: "Thought badges over settlers, a problem-alert stack, place-and-pop juice, and a compact stats panel — so the settlement reports itself instead of hiding in inspectors."
+title: "Colony Feedback, Battle Cards, and Continuous Water"
+excerpt: "Settlers carry thought badges, problem alerts jump straight to stalled sites, battles gain bronze unit cards and cavalry charges, and water renders as one continuous sheet."
 date: "2026-10-07"
 author: "Provincia Dev Team"
 tags:
   - ui
+  - combat
+  - water
   - colony
-  - feedback
-coverImage: "/devtalks/when-the-colony-talks-back/cover.png"
+coverImage: "/devtalks/when-the-colony-talks-back/juice.png"
 ---
 
-A busy colony used to go quiet until you clicked something. Workers looked identical at mid zoom, blocked workshops waited for an inspector open, and a morning after a raid left you reconstructing what happened from memory. This ship is about the settlement speaking first.
+This week's changes focus on readability across the whole game: making the colony report its own problems, giving battles clear unit cards and cavalry charges, and replacing tiled water quads with a continuous surface.
 
-![Colonist thought badges over a live street — needs, haul goods, and sleep at mid zoom](/devtalks/when-the-colony-talks-back/cover.png)
+![Building placement settle and sand dust plume in a Roman district](/devtalks/when-the-colony-talks-back/juice.png)
 
-## Thought badges on the street
+## A colony that reports itself
 
-Nearby settlers now carry small cameo badges for needs, work, haul goods, and sleep. The hauled material shows on the badge instead of a generic wood icon. At mid zoom they stay readable; pull the camera far enough and they hide so the skyline stays clean.
+You should not have to click ten huts to find out why production slowed down. At mid zoom, colonists now carry small thought badges showing needs, work, sleep, and the specific material they are hauling, fading out cleanly when you zoom far away. On the right edge of the screen, a problem-alert stack flags disconnected roads, unstaffed buildings, and starved workshops. Clicking an alert moves the camera to the site and highlights it.
 
-## Problems that find you
+![Problem-alert stack on the colony HUD](/devtalks/when-the-colony-talks-back/alerts.png)
 
-When a workshop sits idle, a path breaks, or a stockpile starves a line, alerts stack on the right edge with real icons and badges. Click one and the camera focuses the building with a highlight — you fix the jam without hunting the grid.
+Placing or removing buildings triggers a short settle animation and dust plume, while construction progress and deliveries pop up in-world. Pressing **J** opens a compact Colony Statistics panel above the build dock with population, happiness, military, and production graphs. Hovering a building shows a quick fact card, mornings with notable events show a brief dawn recap card, shift-click queues repeat placements, windows glow at dusk, and ambient world audio plays under the music.
 
-![Problem-alert stack on the live colony HUD](/devtalks/when-the-colony-talks-back/alerts.png)
+![Colony Statistics panel open above the build dock](/devtalks/when-the-colony-talks-back/stats.png)
 
-## Place juice and parchment pops
+## Bronze unit cards, cavalry, and raid roles
 
-Placing or removing a building settles with a short motion and a sandy dust plume. Construction progress and resource gains rise as parchment pops with bold counts, so the economy you just touched answers in the world instead of only in the top bar.
+Battles now use a centered bronze unit strip with live portrait busts, hotkeys, troop counts, and health bars. Clicking either a card or a soldier selects the whole squad. Selected formations display gold-rimmed ground pads with facing chevrons and tall faction standards so lines remain readable from above.
 
-![Place settle and sand dust on a Meshy building](/devtalks/when-the-colony-talks-back/juice.png)
+![Bronze battle unit cards with live portraits and faction emblem](/devtalks/when-the-colony-talks-back/unit-cards.png)
 
-## Stats without leaving the dock
+Equites and barbarian horsemen share infantry move and attack orders, building speed into a lance-bonus charge that punches through ranks before cycling back. On the attacker side, a deterministic raid commander assigns squads to pin, flank, reinforce, screen, or siege instead of clumping every raider onto one target.
 
-**J** opens a compact statistics panel above the build dock: population, happiness, military (equipped only), and production nets with sim-hour history graphs. Hover chips explain the series; the dock stays usable underneath.
+![Formation ground pads, facing chevrons, and faction standards](/devtalks/when-the-colony-talks-back/formation-markers.png)
 
-![Colony stats panel open with the build dock still visible](/devtalks/when-the-colony-talks-back/stats.png)
+## Water as one continuous sheet
 
-## Also landed with this ship
+Water visuals moved from per-cell teal tiles to one blended surface shader. The shader smooths depth across neighboring cells and measures distance to dry banks, grading shallow shores softly into deeper water with gentle drift. Ditches pick up downhill current lanes along the cut, and aqueduct troughs keep the same water surface neatly inside their stone lips.
 
-- **Dawn recap:** mornings that had something to report show a short bronze card — births, raids, notable dips — then clear out of the top bar.
-- **Building hover cards:** brush a placed hut for a compact fact sheet without opening the full inspector.
-- **Repeat-last + build queue:** place again with one key, or shift-click to queue several footprints.
-- **World SFX:** birds, town, water, quarry, chop, and combat hits ride under the music beds, with bus options in the settings panel.
-- **Night window glow:** connected openings light at dusk instead of reading as dark timber dust.
-
-## What to feel in a build
-
-- Orbit a busy street at mid zoom — thought badges should name what people are doing without selecting them.
-- Starve a workshop or break its path — an alert should appear and focus the building on click.
-- Place and remove a hut — dust and parchment pops should answer in-world.
-- Press **J** after a sim day — charts should match the top-bar mood, with the dock still reachable.
+![Continuous water sheet inside a stone aqueduct trough](/devtalks/when-the-colony-talks-back/water-sheet.png)

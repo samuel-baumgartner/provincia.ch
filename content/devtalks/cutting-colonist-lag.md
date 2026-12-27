@@ -1,6 +1,6 @@
 ---
 title: "Cutting Colonist Lag"
-excerpt: "Idle settlers stop burning unused animation clips, haul picks skip beaten depots, and the tutorial reads less like a chatbot."
+excerpt: "Idle and sleeping settlers stop updating unused animation clips, haul scoring uses cached door distances, and English tutorial text gets a plain-language rewrite."
 date: "2026-09-14"
 author: "Provincia Dev Team"
 tags:
@@ -10,30 +10,32 @@ tags:
 coverImage: "/devtalks/cutting-colonist-lag/cover.png"
 ---
 
-Big colonies were hitching for dumb reasons. Sleeping or off-screen settlers still spun AnimationPlayers on hidden clips. Haul scoring rebuilt walk paths for every depot even after a better job had already won. You felt it as hitching when the streets filled up.
+As a settlement grows past a few dozen people, small per-settler costs start to add up into visible frame hitches. Two culprits stood out in profiles: animating settlers you could not see, and recomputing full walk paths every time a hauler scored available depots. This pass trims both and cleans up the tutorial text.
 
-![Busy settlement streets — where idle clip cost used to pile up](/devtalks/cutting-colonist-lag/cover.png)
+![Busy colony streets where idle animation and haul costs used to pile up](/devtalks/cutting-colonist-lag/cover.png)
 
-## Stop animating what you cannot see
+## Stop animating settlers who are not walking
 
-Colonist visuals now spawn **lazy**: idle settlers keep a single clip until they actually walk. Walk start/stop still swaps clips; standing around does not. Sleep, visit, and raid hide paths disable process on the agent node and stop unused GLB AnimationPlayers so night and rest no longer pay for every body in the roster.
+Previously, every colonist kept active animation state even when standing still, sleeping indoors, visiting an amenity, or tucked away during a raid. At night, the game was still ticking animation players for bodies hidden inside houses.
 
-Facing and visual sync run on walking settlers only. The inspector work path only runs while that panel is open.
+Colonist visuals now initialize lazily and keep idle settlers light until they start walking. When a settler sleeps, visits a building, or hides for a raid, per-frame agent processing and unused GLB animation players pause until they return to the street. Facing updates run only while a settler is moving, and inspector work tracking runs only while that panel is open.
 
-## Cheaper haul picks
+## Faster haul job selection
 
-`haul_job_board` scored depots by reconstructing a full door walk every candidate. It now uses the cached door distance field (O(1)). Once a construction job beats hut import/export, the board stops scanning those huts. Building lists use a cheap fingerprint instead of sorting the Buildings tree on every lookup, and the cache rebuilds only when that tree actually changes.
+When haulers picked their next task, the haul board used to score candidate depots by rebuilding full door-to-door walks. It now looks up distances from a cached door distance field in constant time. Once a high-priority construction delivery beats workshop import or export work, the board stops scanning lower-priority huts early.
 
-![Settlement orbit — logistics still moves; the pick loop is lighter](/devtalks/cutting-colonist-lag/settlement-orbit.png)
+![Settlement orbit over an active district](/devtalks/cutting-colonist-lag/settlement-orbit.png)
 
-## Tutorial copy pass
+Building lookups also track a lightweight tree fingerprint instead of repeatedly sorting the Buildings node hierarchy on every query, rebuilding the cached list only when buildings are added or removed.
 
-English tutorial strings got a plain-speech rewrite: shorter sentences, fewer em dashes, less “AI brochure” cadence. Placement and raid steps say the same rules; they just read like a person wrote them.
+## Plain-speech tutorial pass
 
-![Housing push still — more beds should not mean more frame spikes](/devtalks/cutting-colonist-lag/housing-push.png)
+Alongside the performance work, English tutorial strings went through an editing pass for shorter sentences and plainer phrasing. Arrival guidance, placement hints, and raid briefings explain the exact same game rules without stiff filler.
 
-## What to feel in a build
+![Housing districts growing beside an aqueduct](/devtalks/cutting-colonist-lag/housing-push.png)
 
-- Grow past a few dozen settlers and leave the camera on the streets — idle crowds should not hitch the frame the way they did.
-- Queue construction plus hut import/export and watch haulers pick without long freezes.
-- Replay the guided tutorial — arrival and raid steps should sound human, not generated.
+## What to notice in a build
+
+- Grow a colony to several dozen settlers and watch busy streets at mid zoom: crowds should move with fewer periodic stutters.
+- Queue new construction alongside active workshop deliveries so haulers pick tasks cleanly without freezing the frame.
+- Start a fresh tutorial colony to read the cleaner arrival and raid steps.

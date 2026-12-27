@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { isDevTalkReleased, readDevTalkReleaseDates } from "../../scripts/lib/devtalk-schedule.mjs";
 
 const DEV_TALKS_DIR = path.join(process.cwd(), "content", "devtalks");
 
@@ -47,16 +48,20 @@ function parseMeta(filename: string): DevTalkMeta | null {
   };
 }
 
+/** Live devtalks only: drafts and posts still queued by the weekly cadence are left out. */
 export function getAllDevTalkMeta(): DevTalkMeta[] {
+  const releaseDates = readDevTalkReleaseDates(DEV_TALKS_DIR);
   return readMarkdownFiles()
     .map((filename) => parseMeta(filename))
     .filter((item): item is DevTalkMeta => item !== null)
+    .filter((item) => isDevTalkReleased(item.slug, releaseDates))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export async function getDevTalkBySlug(slug: string): Promise<DevTalk | null> {
   const fullPath = path.join(DEV_TALKS_DIR, `${slug}.md`);
   if (!fs.existsSync(fullPath)) return null;
+  if (!isDevTalkReleased(slug, readDevTalkReleaseDates(DEV_TALKS_DIR))) return null;
 
   const raw = fs.readFileSync(fullPath, "utf8");
   const parsed = matter(raw);

@@ -4,6 +4,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadProjectEnv } from "./lib/env.mjs";
 import {
+import { isDevTalkReleased, readDevTalkReleaseDates } from "./lib/devtalk-schedule.mjs";
   launchRedditContext,
   ensureSession,
   fetchJsonViaSession,
@@ -147,10 +148,12 @@ async function readDevTalkIndex() {
     return [];
   }
 
+  const releaseDates = readDevTalkReleaseDates(DEV_TALKS_DIR);
   const talks = [];
   for (const file of files) {
     if (!file.endsWith(".md") || file.toLowerCase() === "readme.md") continue;
     const slug = file.replace(/\.md$/, "");
+    if (!isDevTalkReleased(slug, releaseDates)) continue;
     const raw = await readFile(path.join(DEV_TALKS_DIR, file), "utf8");
     const title = raw.match(/^title:\s*"?(.*?)"?$/m)?.[1] ?? slug;
     const excerpt = raw.match(/^excerpt:\s*"?(.*?)"?$/m)?.[1] ?? "";

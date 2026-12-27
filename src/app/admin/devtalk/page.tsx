@@ -14,6 +14,9 @@ export default async function AdminDevTalkPage() {
   const items = getDevTalkAdminItems();
   const published = items.filter((i) => i.isPublished);
   const drafts = items.filter((i) => i.isDraft);
+  const queued = items
+    .filter((i) => !i.isDraft && !i.isPublished)
+    .sort((a, b) => ((a.releaseDate ?? "") < (b.releaseDate ?? "") ? -1 : 1));
   const missingCover = published.filter((i) => !i.coverExists);
 
   return (
@@ -73,6 +76,30 @@ export default async function AdminDevTalkPage() {
                     coverPath={item.coverExists ? item.coverImage : null}
                   />
                 </div>
+              </li>
+            ))
+          )}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-semibold">Queued ({queued.length})</h2>
+        <p className="mt-1 text-xs text-neutral-500">
+          At most one DevTalk goes live per 7 days. These wait for their release day.
+        </p>
+        <ul className="mt-3 space-y-2">
+          {queued.length === 0 ? (
+            <li className="text-sm text-neutral-500">Nothing queued.</li>
+          ) : (
+            queued.map((item) => (
+              <li
+                key={item.slug}
+                className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 px-4 py-3"
+              >
+                <p className="font-medium text-cyan-100">{item.title}</p>
+                <p className="text-xs text-neutral-500">
+                  Goes live {item.releaseDate} · written {item.date}
+                </p>
               </li>
             ))
           )}

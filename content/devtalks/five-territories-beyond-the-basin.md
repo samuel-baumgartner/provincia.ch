@@ -1,56 +1,44 @@
 ---
-title: "Five Territories Beyond the Basin"
-excerpt: "Tutorial 2 · Conquest starts in a locked home valley. Five territories open by ordered battles, cloud cover hides the unexplored, and a live river runs through the campaign map."
+title: "Five Territories and Clearer Build Materials"
+excerpt: "Conquest opens five cloud-covered territories beyond a locked home basin with a flowing frontier river, while build tiles replace truncated cost badges with a full Materials sheet."
 date: "2026-11-03"
 author: "Provincia Dev Team"
 tags:
   - frontier
   - conquest
-  - campaign
+  - ui
+  - hud
 coverImage: "/devtalks/five-territories-beyond-the-basin/cover.png"
 ---
 
-The colony map used to be one open grid. Conquest now has its own campaign: a constrained home basin, five adjacent territories, and fog that only lifts when you march. This ship is about expanding the map by winning ground — not by unlocking a fog of war slider.
+This week brings two major shifts in how you read and expand your settlement: a structured Conquest campaign across five cloud-covered territories, and a clearer way to inspect full construction costs right from the build dock.
 
-![Home basin beside the still-hostile quarry valley](/devtalks/five-territories-beyond-the-basin/cover.png)
+![Home basin bordering the hostile quarry valley in Conquest mode](/devtalks/five-territories-beyond-the-basin/cover.png)
 
-## Tutorial 2 · Conquest
+## Tutorial 2: Conquest across five territories
 
-From the title screen, pick **Tutorial 2 · Conquest** for a fresh campaign slot. Day one still gives a town hall, two connected homes, four settlers, and the usual starting stock — but only the southwestern basin is buildable. The same guided steps as the original tutorial apply; raid briefings are replaced with conquest ones. Attacks stay locked until those steps finish.
+From the title screen, **Conquest** starts a dedicated campaign slot in a restricted southwestern home basin with a town hall, two connected homes, starting supplies, and guided opening steps. Attacks remain locked until those steps finish.
 
-## Five prizes, fixed order
-
-The minimap numbers five territories. Click one to open its card — reward, defenders, and why you cannot attack yet. The golden border marks the next target. Order is fixed:
+Once ready, clicking territories on the minimap opens the frontier panel showing rewards, original garrison size, and why a region is still locked. The five territories unlock in fixed order:
 
 | Territory | Defenders | Opens |
 |---|---:|---|
-| Western woodland | 16 | Timber and forestry space |
-| Southern meadow | 16 | Drier planting and housing |
-| River plain | 24 | Waterfront farmland |
+| Western woodland | 16 | Standing timber and forestry room |
+| Southern meadow | 16 | Open ground for farms, trees, and homes |
+| River plain | 24 | Waterfront farmland and northern approach |
 | Quarry valley | 32 | Rich stone at full yield |
 | Northern pass | 40 | Northern uplands |
 
-**Conquer** starts a paused formation battle with your garrison; Space resumes. Lose the fight and the earliest missing territory becomes the recovery objective — later wins stay yours. The home basin never flips.
+Clicking **Conquer** opens a paused formation battle with your equipped garrison; Space resumes the fight. Unexplored regions stay hidden under soft cloud cover and side mist. Clouds clear when you march into a territory; if an offensive fails, clouds roll back over that valley, while territories you capture remain revealed. Home-basin stone slows down as you extract it, whereas the Quarry valley's rich deposit stays at full yield, highlighted whenever you arm the Stone quarry tool. A continuous river fed by protected northern headwaters runs south through the campaign map.
 
-![Enemy-held quarry valley with rich-stone cue and mobilize card](/devtalks/five-territories-beyond-the-basin/locked.png)
+## Materials sheets instead of cost badges
 
-## Clouds, not empty void
+Multi-resource buildings used to show a cramped chip row with a fleeting `+N` overflow. A Bath needs wood, planks, slabs, mortar, bricks, and tiles; seeing only a wood icon forced guesswork.
 
-Unexplored land stays under soft cloud banks and side mist. Terrain, rivers, and waterfalls continue underneath; trees and rocks cull until the region is revealed. Clouds retreat only over the territory you attacked and stay gone after a defeat. Camera peeks into fog no longer spoil the whole map.
+![Bath Materials sheet showing stored versus required stock with missing planks highlighted](/devtalks/five-territories-beyond-the-basin/materials-sheet.png)
 
-## Quarry yield and pushback
+Every paid tile in the build dock now shows a **Materials** button (free tools still read **Free**). Clicking **Materials** pins a sheet listing every required resource as `stored / required`, highlighting shortages in gold. You can still place a footprint while short on stock and let haulers deliver the missing goods afterward. Opening another tile's sheet closes the previous one, and closing the sheet leaves your armed build tool ready to place.
 
-Local stone starts at full yield and slows after extraction; the rich deposit does not deplete. The stone overlay appears only while placing a quarry. Each captured region arms a 600-working-second counterattack with a larger enemy force. Timers freeze during battles and economy-frozen hours. Lose a defense and only that territory falls — buildings remain, production does not.
+![Close view of the Materials sheet and build dock buttons](/devtalks/five-territories-beyond-the-basin/materials-close.png)
 
-![Victory card — quarry secured, counterattack clock armed](/devtalks/five-territories-beyond-the-basin/conquered.png)
-
-## A river that actually flows
-
-New Conquest starts wire two protected headwater springs into one connected river with a southern outlet. Territory cards expose **River inflow** and **Simulate water** toggles that survive save/load. Banks use scanned boulder outcrops instead of placeholder rocks, grounded on dry shelves rather than channel walls.
-
-## What to feel in a build
-
-- Start Tutorial 2 and finish the guided steps — the next territory card should unlock Conquer, not a free camera unlock.
-- Attack woodland first — clouds should peel only there; meadow and quarry stay banked.
-- Win the quarry — place a quarry while the gold overlay is up, then watch the counterattack clock tick in working time.
-- Toggle river inflow on a fresh Conquest save — the channel should drain or refill without touching the home colony slot.
+The same UI pass updates the HUD with Roman ink-and-bronze frames, a dial clock next to the speed controls, and a shared management lane for Jobs, People, and Stats that stays readable at 720p and 1080p.

@@ -4,6 +4,9 @@ import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { getAllDevTalkMeta, getDevTalkBySlug } from "@/lib/devtalks";
 
+// Weekly-queued devtalks go live on their release day without a redeploy.
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ slug: string }>;
 };

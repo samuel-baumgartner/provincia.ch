@@ -1,45 +1,41 @@
 ---
 title: "Ranks That Turn and March"
-excerpt: "Formation drags face the way you pull. Attacks from behind re-slot in place instead of wheeling through bodies. Soldiers only slide — no teleports — and building relocate is gone."
+excerpt: "Formation drags face the direction you pull, rear and flank attacks re-slot in place without wheeling through bodies, soldiers slide instead of teleporting, and roads batch by chunk."
 date: "2026-10-22"
 author: "Provincia Dev Team"
 tags:
   - combat
   - formation
+  - colony
   - ui
 coverImage: "/devtalks/ranks-that-turn-and-march/cover.png"
 ---
 
-Colony battles already had unit cards and facing pads. What still broke the read was the march itself: reverse a drag and the line sometimes kept the old front, order an attack from behind and ranks wheeled through each other, and individuals still popped onto slots when the bag moved. This ship is about ranks that turn and walk like a bag of people — not a teleporting stamp.
+Unit cards and ground pads made squads easier to pick, but several movement quirks still made formations look stiff in motion. Reversing a drag sometimes kept the old facing, attacking behind a squad wheeled whole ranks through friendly soldiers, and men occasionally snapped onto slots instead of walking. This update fixes how formations turn and march, alongside a few colony-side cleanups.
 
-![Infantry lines mid — blue and red bags holding facing on open ground](/devtalks/ranks-that-turn-and-march/cover.png)
+![Roman and barbarian infantry ranks holding facing on open ground](/devtalks/ranks-that-turn-and-march/cover.png)
 
-## Drag facing is the drag
+## Drag direction sets facing
 
-A ground drag is a directed width line. Pull left-to-right or right-to-left and facing flips with the drag — no approach-hint guess that kept the old front when you meant to reverse. Spacing stays per-squad so a narrow bag does not stretch into a parade ground on preview.
+Right-click dragging a formation line now treats the drag strictly as a directed front width. Pull left-to-right or right-to-left and the unit's facing flips accordingly, with no heuristic overriding your intended front. Preview spacing stays tied to each squad's own layout so narrow units do not stretch artificially across the field.
 
-## Attack turns re-slot, they do not wheel
+## Attack turns re-slot instead of wheeling through ranks
 
-When a line attacks a target more than about 45° off its current facing, the squad treats it like a fresh layout: keep the live center, assign nearest slots to the new facing, and reform. That stops the old “wheel every ID through the body” path that looked like soldiers walking through friends on a rear or flank order. Cavalry skips this path — charges still punch through and bind where they land.
+When an infantry squad is ordered to attack a target more than 45 degrees off its current facing, it keeps its center and assigns each living soldier to the nearest slot in the new facing. Men turn and step into position locally rather than marching through teammates to reach their old slot index. Cavalry skips this re-slot step so charging horsemen keep their momentum and impact path.
 
-![Attack-turn reform — same center, new facing, nearest-slot assign](/devtalks/ranks-that-turn-and-march/attack-turn.png)
+![Infantry reforming toward a flank threat using nearest-slot assignment](/devtalks/ranks-that-turn-and-march/attack-turn.png)
 
-## March without teleports
+## Smooth marching without teleports
 
-Hard rule on the locomotion tick: soldiers may only slide up to `max_speed * delta` on XZ. Direct marches translate the rank layout and let individuals catch slots; curve marches keep dressing until the anchor is on the move goal, then switch to destination slots so deep ranks are not parked mid-detour. Align-then-close yaws before the bag advances; rear and flank contact freezes yaw so LookAtEnemy does not shear the front open into a stare gap. Loose contact keeps a hard body gap so meshes do not sit inside the opponent.
+Locomotion enforces a strict movement cap (`max_speed * delta` on the ground plane) so soldiers always slide into place rather than popping across frames. Curved marches keep dressing cleanly until the squad anchor reaches its goal, yaw freezes on flank or rear contact so front ranks do not shear open, and loose melee contact enforces body separation so models do not stack inside opponents.
 
-![Cavalry mid — riders stay on the formation rail through the approach](/devtalks/ranks-that-turn-and-march/cavalry.png)
+![Cavalry advancing in formation before impact](/devtalks/ranks-that-turn-and-march/cavalry.png)
 
-## Colony side of the same ship
+## Roads, goals, and building changes
 
-Building relocate is gone — no more ghost-move that kept workers and stockpiles on the same id. Place again if you need a hut elsewhere. Path slabs and curbs batch per spatial chunk (ramps stay individual), so long roads hitch less when you paint or load. Early goals now ask for planks before stone. Overhead status chips still call out paused, no-workers, and disconnected sites, with connection checks sharing one path snapshot per refresh.
+- **Building relocate removed:** in normal play, moving an existing building with its stockpile and workers intact is gone. Demolish and rebuild if you want a hut in a new spot.
+- **Chunked road batching:** flat road slabs and curbs batch into per-chunk MultiMeshes (ramps remain individual meshes), cutting rebuild hitches when laying long streets.
+- **Early goal order:** early colony goals now ask for planks before stone (`data/goals.csv`), matching the natural workshop progression.
+- **Overhead status chips:** paused, unstaffed, and road-disconnected buildings share one connectivity snapshot per refresh so status icons stay accurate without extra path scans.
 
-![Status chips — paused, no workers, not connected to the district](/devtalks/ranks-that-turn-and-march/status-chips.png)
-
-## What to feel in a build
-
-- Select a squad, RMB-drag a line one way, then reverse the drag — facing should flip with the pull.
-- Order a line to attack a bag behind it — ranks should re-slot in place, not walk through each other.
-- Watch a march or charge: nobody should pop onto a far slot in one frame.
-- Look for Move on a placed building — it should be gone; rebuild if you need a new footprint.
-- Paint a long path stretch — fewer mesh rebuild stutters than before.
+![Overhead status chips marking paused, unstaffed, and disconnected buildings](/devtalks/ranks-that-turn-and-march/status-chips.png)

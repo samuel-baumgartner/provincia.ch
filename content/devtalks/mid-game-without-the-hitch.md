@@ -1,43 +1,38 @@
 ---
 title: "Mid-Game Without the Hitch"
-excerpt: "Map-slot restores, mid-game mesh loads, flowing water, big battles, and 300-settler panels used to pile freezes into the same play session. This ship slices restore work, preloads assets, ports water to Rust, and cuts per-frame HUD and remodel cost."
+excerpt: "World restores and post-raid resumes slice across frames, water simulation and meshing run in Rust, combat and HUD batching cut frame spikes, and an unarmed-defender raid crash is fixed."
 date: "2026-12-13"
 author: "Provincia Dev Team"
 tags:
   - performance
+  - raids
   - water
   - combat
-  - ui
 coverImage: "/devtalks/mid-game-without-the-hitch/cover.png"
 ---
 
-Mid-game used to feel fine until you switched maps, opened a full roster panel, or kept a wet colony running under a crowded camera. Freezes stacked from different systems. This ship targets those stalls together so a large settlement stays playable while you build, fight, and manage.
+Large settlements used to feel smooth until a raid ended, a map slot loaded, a big lake flowed, or a full roster panel opened. This week's work tackles those stalls together while fixing a hard crash that could end early raids mid-fight.
 
-![Busy mid-game streets — the density that used to hitch on restore and panels](/devtalks/mid-game-without-the-hitch/cover.png)
+![Dense mid-game settlement streets benefiting from sliced restores and batched rendering](/devtalks/mid-game-without-the-hitch/cover.png)
 
-## Map slots and mid-game loads
+## Raids that start cleanly, finish safely, and hand the colony back
 
-World restore and building rebuild no longer run as one blocking gulp. Sub-phases slice across frames, planting-zone lookups stay cached, and save preflight/serialization avoid the stalls that used to freeze the hand-off between map slots. Colonist and building GLBs plus stone-hut wheels preload in the background, agent feet offsets stay cached, and render warmup expands without mutating shared materials — so walking into a settled colony hitch less on cold meshes.
+When colony defenders fought without a sword or spear equipped, installing the fallback combat animation library while the soldier was mid-blend could crash Godot. Both combat clip library installers now stop the animation player before adding clips and resume the active clip cleanly, leaving combat timing and damage unchanged.
 
-![Settlement orbit — switching maps and warming assets without locking the frame](/devtalks/mid-game-without-the-hitch/settlement.png)
+Raid openings and endings are also smoother. Instead of parsing banners, soldier meshes, and unit-card busts in one blocking frame, raid start streams banners and soldier rigs across frames, and short world sound effects decode to PCM once. When a raid ends, returning settlers no longer pathfind back to work in a single spike: post-raid resume queues workers and dispatches walks under a 4 ms per-frame budget with a shared door cache, using the same sliced path for job priority reshuffles.
 
-## Water, terrain, and big fights
+![Raid clash with batched soldiers and smoother battle start and teardown](/devtalks/mid-game-without-the-hitch/battle.png)
 
-Water simulation and mesh work now ship as Rust GDExtensions (`water_sim_rs`, `water_mesh_rs`) with parity tests, skipping unchanged current uploads. Terrain chunk culling and rebuilds are tighter, underground-only fill stops casting useless shadows, and path/tree shader and lighting updates do less redundant work. On the raid apron, combat animation and distant batches combine MultiMesh surfaces, dirty groups stay tracked, soldier markers share meshes, and teardown is budgeted so a big fight does not tear the frame apart on exit.
+## Sliced map restores and Rust extensions
 
-![Flowing water where script mesh work used to dominate the step](/devtalks/mid-game-without-the-hitch/water.png)
+Switching map slots or loading a settled colony now slices world restoration and building rebuilds across frames, while colonist meshes, building GLBs, and stone-cutter wheels preload in the background.
 
-![Raid overview — batched soldiers and a quieter battle teardown](/devtalks/mid-game-without-the-hitch/battle.png)
+Water simulation and surface meshing now ship as Rust GDExtensions (`water_sim_rs` and `water_mesh_rs`) alongside our Rust combat, housing, pathfinding, and terrain kernels, all included in Linux, Windows, and macOS exports. Terrain chunk culling is tighter, underground fill stops casting unnecessary shadows, and unchanged water current uploads are skipped.
 
-## Panels and remodel on a full roster
+![Flowing water backed by the Rust simulation and meshing extensions](/devtalks/mid-game-without-the-hitch/water.png)
 
-Unicode symbol shaping in the HUD is replaced with cached glyph icons. The colonist list streams rows, goals cache placement counts by `placement_version`, and the stats recorder plus minimap skip redundant registry reloads. Remodel on a ~500-settler colony batches decorative trees into spatial MultiMesh chunks, builds the housing zone map in Rust, and trims problem-alert, housing allocation, window glow, and status overlay work so district edits stop spiking every frame.
+## Lighter HUD panels and large-colony remodels
 
-![Stats and colony panels that used to reshape the whole roster at once](/devtalks/mid-game-without-the-hitch/stats.png)
+On the battle apron, soldier animation and distant batches merge MultiMesh surfaces and budget battle teardown. On the HUD, cached glyph icons replace per-frame Unicode symbol shaping, the colonist list streams rows, and the stats recorder and minimap skip redundant registry reloads. Remodeling districts in large settlements now batches decorative trees into spatial MultiMesh chunks and builds the housing zone map in Rust, keeping camera pans responsive while you edit.
 
-## What to feel in a build
-
-- Switch map slots on a settled colony — restore should breathe across frames instead of freezing for a beat.
-- Keep a wet map under camera motion — water and terrain should stay quieter while you pan.
-- Open a raid and leave it — soldiers and teardown should hitch less than before.
-- Open the colonist list / stats on a 200–300 settler save, then remodel housing — panels and trees should not spike the frame the way they did.
+![Colony Statistics panel running without reshaping the full roster every frame](/devtalks/mid-game-without-the-hitch/stats.png)

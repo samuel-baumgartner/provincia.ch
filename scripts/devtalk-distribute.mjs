@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadProjectEnv } from "./lib/env.mjs";
+import { isDevTalkReleased, readDevTalkReleaseDates } from "./lib/devtalk-schedule.mjs";
 
 loadProjectEnv();
 
@@ -37,14 +38,17 @@ function parseFrontmatter(raw) {
 }
 
 function findLatestPublishedDevtalk() {
+  const releaseDates = readDevTalkReleaseDates(DEV_TALKS_DIR);
   const files = readdirSync(DEV_TALKS_DIR)
     .filter((f) => f.endsWith(".md") && f.toLowerCase() !== "readme.md")
     .map((filename) => {
       const raw = readFileSync(path.join(DEV_TALKS_DIR, filename), "utf8");
       const { data, body } = parseFrontmatter(raw);
       if (data.draft === "true" || data.draft === true) return null;
+      const slug = filename.replace(/\.md$/, "");
+      if (!isDevTalkReleased(slug, releaseDates)) return null;
       return {
-        slug: filename.replace(/\.md$/, ""),
+        slug,
         title: data.title ?? filename,
         excerpt: data.excerpt ?? "",
         date: data.date ?? "1970-01-01",
@@ -174,7 +178,7 @@ Body snippet: ${devtalk.body.slice(0, 1500)}`;
 async function main() {
   const devtalk = findLatestPublishedDevtalk();
   if (!devtalk) {
-    console.error("No published devtalk found in content/devtalks/ (exclude draft: true).");
+    console.error("No released devtalk found in content/devtalks/ (drafts and weekly-queued posts are skipped).");
     process.exit(1);
   }
 

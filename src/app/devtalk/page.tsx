@@ -4,6 +4,9 @@ import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { getAllDevTalkMeta } from "@/lib/devtalks";
 
+// Weekly-queued devtalks go live on their release day without a redeploy.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "DevTalk | Provincia",
   description: "Development updates from the Provincia build — systems, screenshots, honest progress.",

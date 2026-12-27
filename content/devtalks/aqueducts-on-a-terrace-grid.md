@@ -1,62 +1,42 @@
 ---
-title: "Aqueducts on a Terrace Grid"
-excerpt: "An aqueduct here is terrain surgery, permeable piers, and a Blender UV map — not a single pretty bridge prefab."
+title: "Aqueducts, Colonists, and the Haul Board"
+excerpt: "Aqueducts carry real grid water over terraced ground without acting as dams, while colonists drink from wet cells or cisterns and move goods through the haul board."
 date: "2026-05-05"
 author: "Provincia Dev Team"
 tags:
   - aqueduct
-  - water
-  - art-pipeline
+  - colonists
+  - logistics
+  - simulation
 coverImage: "/devtalks/aqueducts-on-a-terrace-grid/straight-run.png"
 ---
 
-Players expect Roman water infrastructure to do something. Our aqueducts had to carry the CA sim across terrace steps without becoming accidental dams, and they had to look like stacked stone runs instead of stretched boxes.
+Roman aqueducts in Provincia are working infrastructure, not decorative props. They carry simulated water across terrace drops and tie directly into the daily loop of colonists drinking, hauling, and staffing workshops.
 
-That split the problem in two: **placement math** and **mesh assembly**.
+![Aqueduct loop framing a terraced district](/devtalks/aqueducts-on-a-terrace-grid/straight-run.png)
 
-## Placement: deck height from anchors
+## Aqueducts on a terrace grid
 
-`aqueduct_placement.gd` walks a polyline on the grid. For each cell it:
-
-- Reads anchor `floor_y_max` to set deck height.
-- Excavates terrain where the run needs a trench.
-- Counts piers and merges corners when modules meet at angles.
-
-Footprint cells mark pier positions as **permeable** in `water_simulator.gd` so water can move through the arch line instead of pooling behind a stone wall.
-
-## Visual runs, not per-cell spam
-
-`AqueductRunMesh` merges straight modules into one draw call per layer. Bottom double-height runs and top channels bake from GLBs listed in `BuildingCatalog` (`GLB_AQUEDUCT_BOTTOM_DOUBLE`, `GLB_AQUEDUCT_TOP`).
-
-![Aqueduct loop framing a district in a recent build](/devtalks/aqueducts-on-a-terrace-grid/straight-run.png)
-
-`./tools/aqueduct_iterate.sh` spawns test modules for material checks. The harness PNG can glitch when the GL pipeline is mid-refactor — we use in-game colony captures for the site instead.
-
-## Corners without gaps
-
-Corner cells switch to dedicated meshes so the top channel bends instead of z-fighting two straights.
+When you drag an aqueduct run, the placer walks the grid polyline, sets deck height from the starting anchor, excavates where the run needs a cut, and stacks single or double-height arches to meet the ground below. Straight segments merge into batched runs, and bends switch to dedicated corner pieces so channels turn cleanly without overlapping geometry.
 
 ![Aqueduct corner from above](/devtalks/aqueducts-on-a-terrace-grid/corner.png)
 
-Nineteen script-only tests in `./tools/run_aqueduct_tests.sh` cover placement math without opening a window.
+Pier cells are marked permeable in `data/building_footprints.csv`, so water on the ground can still pass through the arches instead of backing up behind a solid stone wall. On the art side, aqueduct meshes use the PBR materials and UV maps exported directly from Blender, preserving stone coursing across merged sections instead of stretching textures over long spans.
 
-## Blender → GLB → Godot
+![Stone tile reference beside an aqueduct module with preserved Blender UVs](/devtalks/aqueducts-on-a-terrace-grid/uv-preview.png)
 
-`AqueductStoneMaterial` can use the PBR material embedded in each GLB (`USE_GLB_IMPORTED_MATERIAL = true`). We preserve Blender UVs (`PRESERVE_BLENDER_UV`) — random UV shifts on merge looked awful on large stone surfaces.
+## Colonists, thirst, and work rounds
 
-Workflow that actually stuck:
+Colonists spawn from the town hall, staff production buildings by day, and return to registered housing beds at night. Thirst is tied to the same world state as the aqueducts: settlers walk to reachable wet water cells or stocked cisterns to drink rather than pulling water out of thin air.
 
-1. Unwrap in Blender the way you want stone coursing to read.
-2. Export glTF with materials and textures.
-3. Drop over the path in `BuildingCatalog.GLB_AQUEDUCT_*`.
-4. Reimport in Godot and run the iterate harness.
+Happiness directly affects how fast people move and work. Across the happiness range, colonist speed scales smoothly from 0.5x at zero happiness up to 1.5x at full happiness, so meeting housing, water, food, and amenity needs shows up directly in shorter haul times.
 
-![Ashlar tile (left) and baked module with preserved UV stone coursing (right)](/devtalks/aqueducts-on-a-terrace-grid/uv-preview.png)
+![Colonist working at a colony site](/devtalks/aqueducts-on-a-terrace-grid/colonist-working.png)
 
-## Failure modes we hit
+## The haul board and production chain
 
-- **Deck too high for pier count** — water visually disconnects from the channel; placement now clamps from anchor surveys.
-- **Impermeable footprint** — CA backed up entire ponds; pier roles in `building_footprints.csv` fix that.
-- **Merged mesh UV stretch** — fixed by baking per-module instead of averaging UVs on merge.
+When a workshop needs raw inputs or a construction site waits for timber and slabs, the haul board posts delivery jobs and ranks them as needs shift. The town hall acts as the early central stockpile, while dedicated storage and production huts share one colony material ledger.
 
-Aqueducts are the clearest example of why Provincia is a simulation game with Roman dressing, not a asset flipper: the mesh exists to serve grid state the player can reason about.
+![Production chain graph showing raw harvest and refined goods](/devtalks/aqueducts-on-a-terrace-grid/material-chain.png)
+
+If a workshop stalls, you can open the Production Chain view to trace which raw materials feed each Tier 1 and Tier 2 building instead of hunting through individual inspectors. Reloading a save also clears stale job claims cleanly so settlers return to active work rather than freezing mid-delivery.

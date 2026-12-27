@@ -1,5 +1,23 @@
 import type { NextConfig } from "next";
+import fs from "node:fs";
 import path from "node:path";
+
+// Devtalks removed in the December 2026 cleanup keep working links: each old slug
+// redirects to the post it was merged into (or the index).
+function devTalkRedirects() {
+  const file = path.resolve(__dirname, "reports/devtalk-cleanup-2026-12.json");
+  if (!fs.existsSync(file)) return [];
+  const report = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    merged?: Record<string, string>;
+    redirect?: Record<string, string>;
+  };
+  const targets = { ...(report.redirect ?? {}), ...(report.merged ?? {}) };
+  return Object.entries(targets).map(([from, to]) => ({
+    source: `/devtalk/${from}`,
+    destination: to ? `/devtalk/${to}` : "/devtalk",
+    permanent: true,
+  }));
+}
 
 const nextConfig: NextConfig = {
   // Keep the clone folder named provincia.ch (not provinica / provinciia).
@@ -42,6 +60,9 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
+  },
+  async redirects() {
+    return devTalkRedirects();
   },
 };
 

@@ -1,0 +1,40 @@
+{
+  "kept": [
+    "first-steps-with-provincia",
+    "aqueducts-on-a-terrace-grid",
+    "ten-locales-clearer-placement",
+    "missile-volleys-at-bow-range",
+    "cutting-colonist-lag",
+    "when-the-colony-talks-back",
+    "cutting-flowing-water-cost",
+    "ranks-that-turn-and-march",
+    "five-territories-beyond-the-basin",
+    "winter-reserve-on-the-desk",
+    "mid-game-without-the-hitch",
+    "carts-crates-and-curled-hands"
+  ],
+  "merged": {
+    "housing-on-slopes": "first-steps-with-provincia",
+    "colonists-and-the-haul-board": "aqueducts-on-a-terrace-grid",
+    "soft-music-reloops": "missile-volleys-at-bow-range",
+    "cavalry-cards-and-raid-lines": "when-the-colony-talks-back",
+    "water-as-one-sheet": "when-the-colony-talks-back",
+    "materials-instead-of-cost-badges": "five-territories-beyond-the-basin",
+    "raids-on-your-strongest-province": "winter-reserve-on-the-desk",
+    "raids-that-finish-the-fight": "mid-game-without-the-hitch",
+    "when-the-raid-gives-the-colony-back": "mid-game-without-the-hitch",
+    "any-order-unlocks-the-raid": "carts-crates-and-curled-hands",
+    "no-two-soldiers-alike": "carts-crates-and-curled-hands",
+    "when-the-fields-resume": "carts-crates-and-curled-hands",
+    "before-you-go": "carts-crates-and-curled-hands"
+  },
+  "deleted": {
+    "water-system-rebuild": "Superseded by later water rebuilds: dual-mesh still/flowing visuals were replaced by the continuous water shader, and the early GDScript CA was superseded by Rust water_sim_rs and water_mesh_rs.",
+    "water-that-sees-dirt-edits": "Superseded by later water updates: its C++ resident sparse CA was replaced by Rust water_sim_rs/water_mesh_rs, and its captures show pre-shader tiled water quads."
+  },
+  "redirect": {
+    "water-system-rebuild": "cutting-flowing-water-cost",
+    "water-that-sees-dirt-edits": "cutting-flowing-water-cost",
+    "before-you-go": "carts-crates-and-curled-hands"
+  }
+}
