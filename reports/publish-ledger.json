@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T15:02:35.515Z",
+  "updatedAt": "2026-12-28T19:45:15.451Z",
   "reddit": {
     "halted": true,
     "haltReason": "Possible shadowban or removal after commenting on t3_1vf4bzu",
@@ -287,6 +287,21 @@
           "ok": true
         },
         "at": "2026-12-20T15:02:35.515Z"
+      },
+      "stables-foals-and-evening-lights": {
+        "discord": "https://provincia.ch/devtalk/stables-foals-and-evening-lights?utm_source=discord&utm_medium=social&utm_campaign=stables-foals-and-evening-lights",
+        "x": {
+          "skipped": true,
+          "reason": "X_AUTO_POST=0"
+        },
+        "reddit": {
+          "skipped": true,
+          "reason": "Reddit credentials missing"
+        },
+        "steamReminder": {
+          "ok": true
+        },
+        "at": "2026-12-28T19:45:15.451Z"
       }
     }
   }

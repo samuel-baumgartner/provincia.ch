@@ -1,0 +1,21 @@
+{
+  "slug": "stables-foals-and-evening-lights",
+  "dryRun": false,
+  "results": {
+    "discord": {
+      "ok": true,
+      "url": "https://provincia.ch/devtalk/stables-foals-and-evening-lights?utm_source=discord&utm_medium=social&utm_campaign=stables-foals-and-evening-lights"
+    },
+    "steamReminder": {
+      "ok": true
+    },
+    "x": {
+      "skipped": true,
+      "reason": "X_AUTO_POST=0"
+    },
+    "redditSelf": {
+      "skipped": true,
+      "reason": "Reddit credentials missing"
+    }
+  }
+}
